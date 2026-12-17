@@ -1,0 +1,3034 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5" />
+  <meta name="theme-color" content="#0F766E" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="التعلّم" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>مُتابِع التعلّم الشخصي</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F6F9;
+      --surface: #FFFFFF;
+      --surface-2: #EEF2F6;
+      --text: #0F172A;
+      --text-2: #475569;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --primary: #0F766E;
+      --primary-hover: #0D9488;
+      --primary-soft: #CCFBF1;
+      --primary-ink: #115E59;
+      --indigo: #4338CA;
+      --indigo-soft: #E0E7FF;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --green: #15803D;
+      --green-soft: #DCFCE7;
+      --red: #B91C1C;
+      --red-soft: #FEE2E2;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --tab-h: 68px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1117;
+      --surface: #131B24;
+      --surface-2: #1B2531;
+      --text: #F1F5F9;
+      --text-2: #CBD5E1;
+      --muted: #94A3B8;
+      --border: #253242;
+      --primary: #14B8A6;
+      --primary-hover: #2DD4BF;
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --primary-ink: #5EEAD4;
+      --indigo: #818CF8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --green: #4ADE80;
+      --green-soft: rgba(74, 222, 128, 0.15);
+      --red: #F87171;
+      --red-soft: rgba(248, 113, 113, 0.15);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'SF Pro Arabic', 'Segoe UI', Tahoma, sans-serif;
+      direction: rtl;
+      text-align: right;
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+
+    /* BiDi isolation utilities — fix reversed Arabic+number/English runs */
+    bdi, .ltr, .num {
+      unicode-bidi: isolate;
+    }
+    .ltr {
+      direction: ltr;
+      display: inline-block;
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      display: inline-block;
+    }
+    .rtl-phrase {
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    /* App Shell */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + var(--safe-top)) calc(16px + var(--safe-right)) 10px calc(16px + var(--safe-left));
+    }
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+    .sync-dot.ok { background: var(--green); }
+    .sync-dot.pending { background: var(--amber); }
+    .sync-dot.err { background: var(--red); }
+
+    .main-container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px calc(14px + var(--safe-right)) calc(var(--tab-h) + var(--safe-bottom) + 28px) calc(14px + var(--safe-left));
+    }
+
+    .view { display: none; animation: fadeUp 0.18s ease-out; }
+    .view.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & typography */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .card-tight { padding: 13px 14px; }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary) 0%, #0D5D56 100%);
+      color: #fff;
+      border: none;
+    }
+    [data-theme="dark"] .hero-card {
+      background: linear-gradient(135deg, #0F766E 0%, #113C40 100%);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-eyebrow { font-size: 12px; opacity: 0.9; margin-bottom: 3px; }
+    .hero-headline { font-size: 21px; font-weight: 700; margin: 0 0 4px; line-height: 1.3; }
+    .hero-meta { font-size: 12.5px; opacity: 0.92; }
+    .ring-wrap {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .ring-wrap svg { width: 68px; height: 68px; transform: rotate(-90deg); }
+    .ring-label {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+    }
+    .hero-stats {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .hero-stat-v { font-weight: 700; font-size: 15px; }
+    .hero-stat-l { font-size: 11px; opacity: 0.88; }
+
+    /* Buttons & Inputs */
+    button, .btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 14px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    button:active, .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-indigo {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+    .btn-amber {
+      background: var(--amber-soft);
+      border-color: transparent;
+      color: var(--amber);
+    }
+    .btn-soft {
+      background: var(--primary-soft);
+      border-color: transparent;
+      color: var(--primary-ink);
+    }
+    .btn-danger {
+      background: var(--red-soft);
+      border-color: transparent;
+      color: var(--red);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      border-radius: 10px;
+    }
+    .btn-block { width: 100%; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-row > .grow { flex: 1 1 130px; }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 10px 12px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    textarea { min-height: 78px; resize: vertical; }
+    label.field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      margin: 0 0 5px;
+    }
+    .field { margin-bottom: 11px; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Chips & Badges */
+    .chips-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .chips-scroll::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+    .badge-teal { background: var(--primary-soft); color: var(--primary-ink); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+
+    /* Progress bar */
+    .progress-track {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      width: 100%;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .progress-fill.done { background: var(--green); }
+
+    /* Course card */
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+    .course-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .course-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      line-height: 1.45;
+      margin: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .course-pct-pill {
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+    }
+    .course-pct-pill.done {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .course-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 9px;
+    }
+
+    /* Timer */
+    .timer-phases {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .phase-btn {
+      min-height: 44px;
+      padding: 6px 4px;
+      font-size: 12px;
+      flex-direction: column;
+      gap: 1px;
+      line-height: 1.25;
+      border-radius: 12px;
+    }
+    .phase-btn.active {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      color: var(--indigo);
+    }
+    .timer-display {
+      text-align: center;
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 8px 0 12px;
+      color: var(--text);
+    }
+    .timer-hint {
+      font-size: 12.5px;
+      color: var(--text-2);
+      background: var(--surface-2);
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 11px;
+    }
+
+    /* Schedule week card */
+    .week-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .week-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      background: var(--surface-2);
+    }
+    .week-item-title {
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+      white-space: normal; /* Fix iPhone title truncation! */
+      margin: 0 0 4px;
+    }
+    .review-check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: var(--surface);
+    }
+    .review-check-row.checked {
+      background: var(--green-soft);
+      border-color: transparent;
+    }
+
+    /* Retrieval cards */
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+    .q-answer-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border-right: 3px solid var(--primary);
+      font-size: 13.5px;
+    }
+
+    /* Analytics bars */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-tile {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .stat-tile-v { font-size: 18px; font-weight: 700; }
+    .stat-tile-l { font-size: 11.5px; color: var(--muted); }
+    .plat-bar-row { margin-bottom: 10px; }
+    .plat-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+
+    /* Settings toggle rows */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .toggle-row:last-child { border-bottom: none; }
+    .toggle-info { min-width: 0; }
+    .toggle-title { font-weight: 600; font-size: 14px; }
+    .toggle-desc { font-size: 12px; color: var(--muted); }
+    .switch {
+      position: relative;
+      width: 50px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      right: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+      transition: transform 0.18s ease;
+    }
+    .switch input:checked + .slider { background: var(--primary); }
+    .switch input:checked + .slider::before { transform: translateX(-20px); }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      z-index: 45;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 6px calc(8px + var(--safe-right)) calc(6px + var(--safe-bottom)) calc(8px + var(--safe-left));
+    }
+    .bottom-nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+      gap: 2px;
+    }
+    .nav-btn {
+      flex: 1;
+      min-height: 52px;
+      padding: 4px 2px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .nav-btn svg { width: 22px; height: 22px; }
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Modals / Sheets */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px 12px calc(12px + var(--safe-bottom));
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 18px 16px 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      border: 1px solid var(--border);
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .sheet-title { font-weight: 700; font-size: 16px; margin: 0; }
+
+    /* Return confirm banner */
+    .return-banner {
+      display: none;
+      position: fixed;
+      bottom: calc(var(--tab-h) + var(--safe-bottom) + 12px);
+      right: 12px;
+      left: 12px;
+      max-width: 696px;
+      margin: 0 auto;
+      z-index: 60;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 13px 14px;
+      box-shadow: 0 12px 30px rgba(15,23,42,0.22);
+    }
+    .return-banner.open { display: block; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(64px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: #0F172A;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; }
+
+    .notice {
+      font-size: 12.5px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--text-2);
+      border-right: 3px solid var(--primary);
+      margin-bottom: 10px;
+    }
+    .notice-amber { border-right-color: var(--amber); background: var(--amber-soft); color: var(--amber); }
+    .notice-green { border-right-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .notice-red { border-right-color: var(--red); background: var(--red-soft); color: var(--red); }
+
+    .video-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .video-stage iframe, .video-stage video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .divider { height: 1px; background: var(--border); margin: 12px 0; }
+    .muted { color: var(--muted); font-size: 12.5px; }
+    .small { font-size: 12px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mb-0 { margin-bottom: 0; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">ت</div>
+        <div>
+          <div class="brand-title">مُتابِع التعلّم الشخصي</div>
+          <div class="brand-sub" id="header-sub">منهج الاسترجاع والتكرار المتباعد</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="sync-pill" id="header-sync-pill" type="button" aria-label="حالة المزامنة">
+          <span class="sync-dot" id="header-sync-dot"></span>
+          <span id="header-sync-text">محلي فقط</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ==================== VIEW: TODAY ==================== -->
+    <section id="view-today" class="view active" aria-label="اليوم">
+      <div class="card hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="hero-eyebrow" id="hero-date-label">اليوم</div>
+            <h1 class="hero-headline" id="hero-progress-line"><span class="rtl-phrase"><bdi dir="ltr">0</bdi> من <bdi dir="ltr">23</bdi> دورة ذاتية</span></h1>
+            <div class="hero-meta" id="hero-scope-sub"></div>
+          </div>
+          <div class="ring-wrap" aria-hidden="true">
+            <svg viewBox="0 0 68 68">
+              <circle cx="34" cy="34" r="28" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6"></circle>
+              <circle id="hero-ring-arc" cx="34" cy="34" r="28" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="175.93" stroke-dashoffset="175.93"></circle>
+            </svg>
+            <div class="ring-label"><bdi dir="ltr" id="hero-ring-pct">0%</bdi></div>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-v" id="hero-total-time"><bdi dir="ltr">0 د</bdi></div>
+            <div class="hero-stat-l">إجمالي مسجّل</div>
+          </div>
+          <div>
+            <div class="hero-stat-v" id="hero-streak"><bdi dir="ltr">0</bdi> يوم</div>
+            <div class="hero-stat-l">سلسلة المذاكرة</div>
+          </div>
+          <div>
+            <div class="hero-stat-v" id="hero-remaining-time"><bdi dir="ltr">167 س 30 د</bdi></div>
+            <div class="hero-stat-l">المتبقي التقديري</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Next action / Active course -->
+      <div class="card" id="today-active-card"></div>
+
+      <!-- Last embedded video stopped at -->
+      <div class="card hidden" id="last-video-card"></div>
+
+      <!-- Guided Session Timer -->
+      <div class="card" id="module-timer">
+        <div class="section-title">
+          <span>المؤقت الموجّه للجلسة اليومية</span>
+          <span class="badge badge-indigo"><bdi dir="ltr">10 د</bdi> · <bdi dir="ltr">65 د</bdi> · <bdi dir="ltr">15 د</bdi></span>
+        </div>
+        <div class="timer-phases">
+          <button type="button" class="phase-btn active" data-phase="retrieval">
+            <span>استرجاع</span>
+            <span class="small"><bdi dir="ltr">10 د</bdi></span>
+          </button>
+          <button type="button" class="phase-btn" data-phase="new_content">
+            <span>محتوى جديد</span>
+            <span class="small"><bdi dir="ltr">65 د</bdi></span>
+          </button>
+          <button type="button" class="phase-btn" data-phase="self_test">
+            <span>اختبار ذاتي</span>
+            <span class="small"><bdi dir="ltr">15 د</bdi></span>
+          </button>
+        </div>
+        <div class="timer-hint" id="timer-hint">
+          قبل فتح الدورة، اكتب من ذاكرتك أهم <bdi dir="ltr">3</bdi> أفكار من الجلسة السابقة، ثم صحّح من ملاحظاتك.
+        </div>
+        <div class="timer-display"><span class="num" id="timer-display">10:00</span></div>
+        <div class="muted" style="text-align:center;margin-bottom:10px;" id="timer-progress-text">
+          مضى <bdi dir="ltr">0</bdi> من <bdi dir="ltr">10</bdi> دقيقة في هذه المرحلة
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary grow" id="timer-start-btn">ابدأ</button>
+          <button type="button" id="timer-reset-btn">إعادة</button>
+          <button type="button" class="btn-soft" id="timer-log-btn">سجّل الوقت</button>
+        </div>
+      </div>
+
+      <!-- Analytics Panel -->
+      <div class="card" id="module-analytics">
+        <div class="section-title">
+          <span>التحليلات التفصيلية</span>
+          <span class="badge badge-teal">ديناميكية</span>
+        </div>
+        <div id="analytics-body"></div>
+      </div>
+
+      <!-- Recent Logs -->
+      <div class="card">
+        <div class="section-title">
+          <span>آخر السجلات</span>
+          <button type="button" class="btn-sm btn-primary" id="quick-log-btn">+ تسجيل جلسة</button>
+        </div>
+        <div id="recent-logs-body"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: COURSES ==================== -->
+    <section id="view-courses" class="view" aria-label="المنصات والدورات">
+      <div class="card card-tight">
+        <div class="section-title">
+          <span>المنصات والدورات</span>
+          <span class="badge" id="courses-count-badge"></span>
+        </div>
+        <div class="field mb-0">
+          <input type="search" id="course-search" placeholder="ابحث باسم الدورة أو الرمز مثل D1 أو Python..." />
+        </div>
+        <div class="chips-scroll mt-8" id="platform-filter-chips"></div>
+      </div>
+
+      <div id="courses-list"></div>
+
+      <!-- Platform & Login Cards (zero passwords) -->
+      <div class="card" id="module-platforms">
+        <div class="section-title">
+          <span>بطاقات المنصات وتلميحات الدخول</span>
+          <span class="badge badge-green">بلا كلمات مرور</span>
+        </div>
+        <div class="notice notice-green">
+          لا تُخزَّن أو تُعرض أي كلمات مرور في هذه الأداة أو في جدول البيانات. يُحفظ اسم المستخدم أو البريد محلياً فقط للنسخ السريع، ودخول دروب عبر «نفاذ».
+        </div>
+        <div id="platform-cards-body"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: SCHEDULE ==================== -->
+    <section id="view-schedule" class="view" aria-label="الجدول والمراجعة">
+      <div class="card" id="module-thursday">
+        <div class="section-title">
+          <span>محرك مراجعة الخميس المتباعدة</span>
+          <span class="badge badge-amber"><bdi dir="ltr">60 د</bdi></span>
+        </div>
+        <p class="section-sub" style="margin-bottom:10px;">
+          <bdi dir="ltr">40 د</bdi> استرجاع من دفتر الأسئلة دون فتح المادة (هذا الأسبوع · بعد أسبوع · بعد شهر)، ثم <bdi dir="ltr">20 د</bdi> تعويض أو متابعة.
+        </p>
+        <div id="thursday-review-body"></div>
+      </div>
+
+      <div class="card" id="module-schedule">
+        <div class="section-title">
+          <span>الجدول الأسبوعي (<bdi dir="ltr">39</bdi> أسبوعاً)</span>
+          <span class="badge" id="schedule-offset-badge">حسب الخطة</span>
+        </div>
+        <div class="week-switcher">
+          <button type="button" class="btn-sm" id="week-prev-btn">السابق</button>
+          <button type="button" class="btn-sm btn-soft" id="week-curr-btn">الحالي</button>
+          <button type="button" class="btn-sm" id="week-next-btn">التالي</button>
+        </div>
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button type="button" class="btn-sm grow" id="shift-ahead-btn">تقديم أسبوع ↗</button>
+          <button type="button" class="btn-sm grow" id="shift-catchup-btn">تعويض (تأجيل أسبوع) ↙</button>
+          <button type="button" class="btn-sm" id="shift-reset-btn">ضبط</button>
+        </div>
+        <div class="field">
+          <select id="week-select" aria-label="اختيار الأسبوع"></select>
+        </div>
+        <div id="week-detail-body"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: RETRIEVAL NOTEBOOK ==================== -->
+    <section id="view-review" class="view" aria-label="دفتر الاسترجاع">
+      <div class="card" id="module-retrieval">
+        <div class="section-title">
+          <span>دفتر أسئلة الاسترجاع الذاتي</span>
+          <button type="button" class="btn-sm btn-primary" id="add-q-btn">+ إضافة سؤال</button>
+        </div>
+        <p class="section-sub" style="margin-bottom:10px;">
+          اكتب من <bdi dir="ltr">3</bdi> إلى <bdi dir="ltr">5</bdi> أسئلة لكل درس. الإجابات مخفية عمداً لتفعيل التذكّر النشط (تجربة <bdi dir="ltr">Roediger &amp; Karpicke, 2006</bdi>).
+        </p>
+        <div class="chips-scroll" id="retrieval-filter-chips"></div>
+        <div id="retrieval-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: SETTINGS ==================== -->
+    <section id="view-settings" class="view" aria-label="الإعدادات">
+      <div class="card">
+        <div class="section-title"><span>التفضيلات العامة</span></div>
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <div class="toggle-title">المظهر الداكن</div>
+            <div class="toggle-desc">التبديل بين الوضع الفاتح والداكن وحفظه محلياً</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="pref-dark-mode" /><span class="slider"></span></label>
+        </div>
+        <div class="field mt-12">
+          <label class="field-label" for="pref-time-format">تنسيق عرض الوقت</label>
+          <select id="pref-time-format">
+            <option value="hm">ساعات ودقائق (مثال: 1 س 30 د)</option>
+            <option value="decimal">كسري عشري (مثال: 1.5 س)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="pref-count-scope">نطاق العدّاد الرئيسي</label>
+          <select id="pref-count-scope">
+            <option value="self_paced_only">الدورات الذاتية فقط (23 دورة / 7 منصات + إشارة لبرنامج طويق)</option>
+            <option value="all_items">جميع البنود (24 بنداً / 8 منصات)</option>
+          </select>
+        </div>
+        <div class="field mb-0">
+          <label class="field-label" for="pref-video-threshold">عتبة إكمال الفيديو التلقائية: <bdi dir="ltr" id="pref-video-threshold-val">90%</bdi></label>
+          <input type="range" id="pref-video-threshold" min="70" max="100" step="5" value="90" />
+        </div>
+        <div class="toggle-row mt-8">
+          <div class="toggle-info">
+            <div class="toggle-title">تنبيه صوتي عند انتهاء المؤقت</div>
+            <div class="toggle-desc">نغمة قصيرة عبر <bdi dir="ltr">Web Audio</bdi> مع اهتزاز اختياري</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="pref-timer-sound" /><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>إظهار وإخفاء الوحدات</span>
+          <span class="badge">تُحفظ تلقائياً</span>
+        </div>
+        <div id="feature-toggles-body"></div>
+      </div>
+
+      <div class="card" id="module-sync">
+        <div class="section-title">
+          <span>المزامنة والنسخ الاحتياطي</span>
+          <span class="badge" id="sync-queue-badge">الطابور: <bdi dir="ltr">0</bdi></span>
+        </div>
+        <div class="notice">
+          يُحفَظ التقدم محلياً أولاً في المتصفح (<bdi dir="ltr">IndexedDB</bdi>) مع طابور عدم اتصال. يُحفَظ السجل في تبويب «سجل التقدم» عند ربط مصنف مستقل عبر <bdi dir="ltr">Google Apps Script</bdi>.
+        </div>
+        <div class="field">
+          <label class="field-label" for="sync-url">رابط <bdi dir="ltr">Google Apps Script Web App</bdi> (اختياري)</label>
+          <input type="url" class="ltr" id="sync-url" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="sync-token">رمز الوصول السري <bdi dir="ltr">API_TOKEN</bdi> (محفوظ محلياً فقط، ليس كلمة مرور منصة)</label>
+          <input type="text" class="ltr" id="sync-token" autocomplete="off" spellcheck="false" placeholder="أدخل الرمز المضبوط في Script Properties" />
+        </div>
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button type="button" class="btn-primary grow" id="sync-save-test-btn">حفظ واختبار الاتصال</button>
+          <button type="button" class="btn-soft grow" id="sync-flush-btn">مزامنة الطابور الآن</button>
+        </div>
+        <div class="muted" id="sync-status-detail" style="margin-bottom:10px;"></div>
+        <div class="divider"></div>
+        <div class="btn-row">
+          <button type="button" class="grow" id="export-json-btn">تصدير <bdi dir="ltr">JSON</bdi></button>
+          <button type="button" class="grow" id="export-csv-btn">تصدير <bdi dir="ltr">CSV</bdi></button>
+          <button type="button" class="grow" id="import-json-btn">استيراد <bdi dir="ltr">JSON</bdi></button>
+          <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" />
+        </div>
+        <div class="divider"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-sm" id="check-storage-btn">فحص أمان البيانات والتخزين</button>
+          <button type="button" class="btn-sm btn-danger" id="reset-demo-btn">مسح البيانات المحلية فقط</button>
+        </div>
+        <div id="storage-audit-output" class="mt-8"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>حالة <bdi dir="ltr">PWA</bdi> على <bdi dir="ltr">iPhone Safari</bdi></span></div>
+        <div id="pwa-status-body" class="muted"></div>
+        <div class="divider"></div>
+        <p class="small muted mb-0">
+          الأساس العلمي: <bdi dir="ltr">Roediger &amp; Karpicke (2006)</bdi> و<bdi dir="ltr">Dunlosky et al. (2013)</bdi>. تطبيق مستقل تماماً، لا يلمس أي ملف أو مصنف سابق.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Return Detection Banner (visibilitychange) -->
+  <div class="return-banner" id="return-banner" role="dialog" aria-live="polite">
+    <div style="font-weight:700;font-size:14px;margin-bottom:4px;" id="return-banner-title">عدتَ من الدرس الخارجي</div>
+    <div class="muted" style="margin-bottom:9px;" id="return-banner-sub"></div>
+    <div class="btn-row">
+      <button type="button" class="btn-sm btn-primary grow" data-ret-pct="+5"><bdi dir="ltr">+5%</bdi> وحفظ</button>
+      <button type="button" class="btn-sm btn-primary grow" data-ret-pct="+10"><bdi dir="ltr">+10%</bdi> وحفظ</button>
+      <button type="button" class="btn-sm btn-soft" data-ret-pct="custom">تعديل</button>
+      <button type="button" class="btn-sm" id="return-dismiss-btn">تجاهل</button>
+    </div>
+  </div>
+
+  <!-- Log Session Modal -->
+  <div class="sheet-backdrop" id="log-modal" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title">تسجيل جلسة تعلم</h2>
+        <button type="button" class="btn-sm" data-close="log-modal">إغلاق</button>
+      </div>
+      <form id="log-form">
+        <div class="field">
+          <label class="field-label" for="log-course">الدورة / البرنامج</label>
+          <select id="log-course" required></select>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label class="field-label" for="log-type">نوع الجلسة</label>
+            <select id="log-type">
+              <option value="new_content">محتوى جديد</option>
+              <option value="retrieval">استرجاع</option>
+              <option value="self_test">اختبار ذاتي</option>
+              <option value="spaced_review">مراجعة الخميس</option>
+              <option value="catchup">تعويض</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="log-minutes">المدة بالدقائق (يدعم الكسور)</label>
+            <input type="number" step="0.5" min="0" max="600" id="log-minutes" value="90" required />
+          </div>
+        </div>
+        <div class="muted" style="margin:-6px 0 10px;">
+          ستُعرض هذه المدة بصيغة: <strong id="log-minutes-preview"><bdi dir="ltr">1 س 30 د</bdi></strong>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label class="field-label" for="log-pct">نسبة الإنجاز %</label>
+            <input type="number" min="0" max="100" step="1" id="log-pct" value="0" required />
+          </div>
+          <div class="field">
+            <label class="field-label" for="log-status">الحالة</label>
+            <select id="log-status">
+              <option value="جارية">جارية</option>
+              <option value="مكتملة">مكتملة</option>
+              <option value="متوقفة مؤقتاً">متوقفة مؤقتاً</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="log-lesson">آخر درس وصلت إليه (اختياري)</label>
+          <input type="text" id="log-lesson" placeholder="مثال: الدرس 3 — دورة حياة المشروع" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="log-lesson-url">رابط آخر درس (اختياري)</label>
+          <input type="url" class="ltr" id="log-lesson-url" placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label class="field-label" for="log-note">ملاحظة سريعة (اختياري)</label>
+          <textarea id="log-note" placeholder="أهم فكرة تذكّرتها اليوم..."></textarea>
+        </div>
+        <input type="hidden" id="log-source" value="manual" />
+        <button type="submit" class="btn-primary btn-block">حفظ السجل</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Embedded Video Modal -->
+  <div class="sheet-backdrop" id="video-modal" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="video-modal-title">مشغّل الفيديو المضمّن</h2>
+        <button type="button" class="btn-sm" id="video-close-btn">إغلاق</button>
+      </div>
+      <div class="notice">
+        التتبع التلقائي الدقيق يعمل فقط مع روابط <bdi dir="ltr">YouTube</bdi> القابلة للتضمين أو ملفات فيديو <bdi dir="ltr">MP4/WebM</bdi> مباشرة. المنصات الخارجية تستخدم التأكيد السريع عند العودة.
+      </div>
+      <div class="field">
+        <label class="field-label" for="video-url-input">أضف رابط فيديو مضمّن (<bdi dir="ltr">YouTube</bdi> أو <bdi dir="ltr">MP4</bdi>)</label>
+        <input type="url" class="ltr" id="video-url-input" placeholder="https://youtu.be/... أو https://.../lesson.mp4" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="video-title-input">عنوان الفيديو (اختياري)</label>
+        <input type="text" id="video-title-input" placeholder="مثال: الدرس الأول" />
+      </div>
+      <div class="btn-row" style="margin-bottom:10px;">
+        <button type="button" class="btn-primary grow" id="video-load-btn">تشغيل وحفظ الرابط</button>
+      </div>
+      <div id="video-player-area" class="hidden">
+        <div class="video-stage" id="video-stage"></div>
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px;gap:8px;">
+          <span id="video-track-status">جاهز للتشغيل</span>
+          <span id="video-track-pct"><bdi dir="ltr">0%</bdi></span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="video-track-bar" style="width:0%"></div></div>
+        <div class="muted mt-8" id="video-track-detail"></div>
+        <div class="btn-row mt-12">
+          <button type="button" class="btn-soft grow" id="video-log-progress-btn">تسجيل زمن المشاهدة في السجل</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Question Modal -->
+  <div class="sheet-backdrop" id="q-modal" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title">إضافة سؤال استرجاع</h2>
+        <button type="button" class="btn-sm" data-close="q-modal">إغلاق</button>
+      </div>
+      <form id="q-form">
+        <div class="field">
+          <label class="field-label" for="q-course">الدورة</label>
+          <select id="q-course" required></select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="q-lesson">الدرس / الموضوع (اختياري)</label>
+          <input type="text" id="q-lesson" placeholder="مثال: الدرس 2" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="q-text">السؤال (بدون تلميح للجواب)</label>
+          <textarea id="q-text" required placeholder="ما الفرق بين...؟"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="q-answer">الإجابة النموذجية (ستُخفى أثناء المراجعة)</label>
+          <textarea id="q-answer" required placeholder="الإجابة المختصرة..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary btn-block">حفظ السؤال</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Course Modal -->
+  <div class="sheet-backdrop" id="edit-course-modal" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title">تعديل الدورة وترتيبها</h2>
+        <button type="button" class="btn-sm" data-close="edit-course-modal">إغلاق</button>
+      </div>
+      <form id="edit-course-form">
+        <input type="hidden" id="ec-id" />
+        <div class="field">
+          <label class="field-label" for="ec-title">اسم الدورة</label>
+          <input type="text" id="ec-title" required />
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label class="field-label" for="ec-order">رقم الترتيب</label>
+            <input type="number" min="1" max="99" id="ec-order" required />
+          </div>
+          <div class="field">
+            <label class="field-label" for="ec-status">الحالة</label>
+            <select id="ec-status">
+              <option value="نشطة">نشطة</option>
+              <option value="مخططة">مخططة</option>
+              <option value="تحت المراجعة">تحت المراجعة</option>
+              <option value="مكتملة">مكتملة</option>
+              <option value="مؤجلة">مؤجلة</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="ec-url">رابط الدورة</label>
+          <input type="url" class="ltr" id="ec-url" placeholder="https://..." />
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn-primary grow">حفظ التعديلات</button>
+          <button type="button" id="ec-reset-btn">استعادة الاسم الأصلي</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <div class="bottom-nav-inner" id="bottom-nav">
+      <button type="button" class="nav-btn active" data-tab="today">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>اليوم</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="courses">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>الدورات</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="schedule" id="nav-btn-schedule">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>الجدول</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="review" id="nav-btn-review">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        <span>الاسترجاع</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>الإعدادات</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const BASE_DATA = {"platforms": [{"id": "doroob", "nameAr": "دروب", "nameEn": "Doroob", "authMethod": "nafath", "defaultHint": "نفاذ", "portalUrl": "https://lms.doroob.sa", "trackingMode": "external_confirm", "color": "#0F766E"}, {"id": "edraak", "nameAr": "إدراك", "nameEn": "Edraak", "authMethod": "username", "defaultHint": "", "portalUrl": "https://www.edraak.org", "trackingMode": "external_confirm", "color": "#0369A1"}, {"id": "satr", "nameAr": "سطر", "nameEn": "Satr", "authMethod": "email", "defaultHint": "", "portalUrl": "https://satr.tuwaiq.edu.sa", "trackingMode": "external_confirm", "color": "#6D28D9"}, {"id": "rwaq", "nameAr": "رواق", "nameEn": "Rwaq", "authMethod": "email", "defaultHint": "", "portalUrl": "https://rwaq.org", "trackingMode": "external_confirm", "color": "#B45309"}, {"id": "mslearn", "nameAr": "Microsoft Learn", "nameEn": "Microsoft Learn", "authMethod": "email", "defaultHint": "", "portalUrl": "https://learn.microsoft.com/en-us/training/", "trackingMode": "external_confirm", "color": "#1D4ED8"}, {"id": "ibm", "nameAr": "IBM SkillsBuild", "nameEn": "IBM SkillsBuild", "authMethod": "email", "defaultHint": "", "portalUrl": "https://skills.yourlearning.ibm.com", "trackingMode": "external_confirm", "color": "#1E3A8A"}, {"id": "cisco", "nameAr": "Cisco NetAcad", "nameEn": "Cisco NetAcad", "authMethod": "email", "defaultHint": "", "portalUrl": "https://www.netacad.com", "trackingMode": "external_confirm", "color": "#047857"}, {"id": "tuwaiq", "nameAr": "أكاديمية طويق", "nameEn": "Tuwaiq Academy", "authMethod": "email", "defaultHint": "", "portalUrl": "https://tuwaiq.edu.sa", "trackingMode": "external_confirm", "color": "#4338CA"}], "courses": [{"id": "D1", "platformId": "doroob", "title": "مقدمة في إدارة المشاريع (PMP)", "trackType": "self_paced", "language": "ar", "estimatedMinutes": 480, "plannedSessions": 8, "plannedStart": "2026-12-20", "plannedEnd": "2026-12-30", "url": "https://lms.doroob.sa/courses/Doroob/W.S-BUSAD001/MAR2020/about", "enrollmentStatus": "نشطة", "orderIndex": 1, "note": ""}, {"id": "D2", "platformId": "doroob", "title": "أخلاقيات الذكاء الاصطناعي", "trackType": "self_paced", "language": "ar", "estimatedMinutes": 240, "plannedSessions": 5, "plannedStart": "2026-12-30", "plannedEnd": "2027-01-06", "url": "https://lms.doroob.sa/courses/course-v1:Doroob+W.S-CSCIN019+NOV2026/about", "enrollmentStatus": "مخططة", "orderIndex": 2, "note": ""}, {"id": "D3", "platformId": "doroob", "title": "الصيغ الرياضية المتقدمة لتحليل البيانات (Excel)", "trackType": "self_paced", "language": "ar", "estimatedMinutes": 360, "plannedSessions": 6, "plannedStart": "2027-01-06", "plannedEnd": "2027-01-17", "url": "https://lms.doroob.sa/courses/Doroob/C.S-INTEC010/DEC2020/about", "enrollmentStatus": "مخططة", "orderIndex": 3, "note": ""}, {"id": "D4", "platformId": "doroob", "title": "Introduction to Power Plant", "trackType": "self_paced", "language": "en", "estimatedMinutes": 300, "plannedSessions": 6, "plannedStart": "2027-01-17", "plannedEnd": "2027-01-25", "url": "https://lms.doroob.sa/courses/course-v1:GAENW1+JUL2026/about", "enrollmentStatus": "مخططة", "orderIndex": 4, "note": ""}, {"id": "E1", "platformId": "edraak", "title": "مدخل إلى الذكاء الاصطناعي والتوليدي", "trackType": "self_paced", "language": "ar", "estimatedMinutes": 360, "plannedSessions": 6, "plannedStart": "2027-01-25", "plannedEnd": "2027-02-02", "url": "https://www.edraak.org/programs/course/introduction-to-artificial-intelligence-v1/", "enrollmentStatus": "مخططة", "orderIndex": 5, "note": ""}, {"id": "E2", "platformId": "edraak", "title": "إدارة المشاريع بالأجايل", "trackType": "self_paced", "language": "ar", "estimatedMinutes": 360, "plannedSessions": 7, "plannedStart": "2027-02-02", "plannedEnd": "2027-02-14", "url": "https://www.edraak.org/programs/course/agile-project-management-v1/", "enrollmentStatus": "مخططة", "orderIndex": 6, "note": ""}, {"id": "E3", "platformId": "edraak", "title": "مقدمة في ريادة الأعمال", "trackType": "self_paced", "language": "ar", "estimatedMinutes": 360, "plannedSessions": 6, "plannedStart": "2027-02-14", "plannedEnd": "2027-02-22", "url": "https://www.edraak.org/programs/course/introtoentrepreneurship-v1/", "enrollmentStatus": "مخططة", "orderIndex": 7, "note": ""}, {"id": "S1", "platformId": "satr", "title": "Python 101", "trackType": "self_paced", "language": "ar", "estimatedMinutes": 480, "plannedSessions": 9, "plannedStart": "2027-02-22", "plannedEnd": "2027-03-08", "url": "https://satr.tuwaiq.edu.sa/course/rRUQyVDkwQ/view", "enrollmentStatus": "مخططة", "orderIndex": 8, "note": "تمهّد لدورة Python Essentials 1"}, {"id": "S2", "platformId": "satr", "title": "مقدمة في تحليل البيانات", "trackType": "self_paced", "language": "ar", "estimatedMinutes": 300, "plannedSessions": 5, "plannedStart": "2027-03-08", "plannedEnd": "2027-03-15", "url": "https://satr.tuwaiq.edu.sa/course/KTaeaTN2Po/view", "enrollmentStatus": "مخططة", "orderIndex": 9, "note": ""}, {"id": "S3", "platformId": "satr", "title": "مقدمة في إنترنت الأشياء", "trackType": "self_paced", "language": "ar", "estimatedMinutes": 300, "plannedSessions": 6, "plannedStart": "2027-03-15", "plannedEnd": "2027-03-23", "url": "https://satr.tuwaiq.edu.sa/course/jWGKUpsNWy/view", "enrollmentStatus": "مخططة", "orderIndex": 10, "note": ""}, {"id": "R1", "platformId": "rwaq", "title": "الذكاء الاصطناعي التوليدي للجميع (Copilot و ChatGPT)", "trackType": "self_paced", "language": "ar", "estimatedMinutes": 360, "plannedSessions": 6, "plannedStart": "2027-03-23", "plannedEnd": "2027-03-31", "url": "https://rwaq.org/course/gai/", "enrollmentStatus": "مخططة", "orderIndex": 11, "note": ""}, {"id": "R2", "platformId": "rwaq", "title": "التصنيع باستخدام الطباعة ثلاثية الأبعاد", "trackType": "self_paced", "language": "ar", "estimatedMinutes": 360, "plannedSessions": 6, "plannedStart": "2027-04-04", "plannedEnd": "2027-04-12", "url": "https://rwaq.org/course/course-v1-rwaq-125-2022/", "enrollmentStatus": "مخططة", "orderIndex": 12, "note": ""}, {"id": "R3", "platformId": "rwaq", "title": "إنترنت الأشياء", "trackType": "self_paced", "language": "ar", "estimatedMinutes": 360, "plannedSessions": 7, "plannedStart": "2027-04-12", "plannedEnd": "2027-04-21", "url": "https://rwaq.org/course/course-v1-monshaat-m102-2026/", "enrollmentStatus": "مخططة", "orderIndex": 13, "note": ""}, {"id": "R4", "platformId": "rwaq", "title": "إدارة المشاريع الاحترافية (PMP)", "trackType": "self_paced", "language": "ar", "estimatedMinutes": 900, "plannedSessions": 14, "plannedStart": "2027-04-21", "plannedEnd": "2027-05-16", "url": "https://apps.learn.rwaq.org/learning/course/course-v1:Rwaq+209+2022/home", "enrollmentStatus": "مخططة", "orderIndex": 14, "note": ""}, {"id": "M1", "platformId": "mslearn", "title": "AI concepts for developers and technology professionals", "trackType": "self_paced", "language": "en", "estimatedMinutes": 240, "plannedSessions": 5, "plannedStart": "2027-05-16", "plannedEnd": "2027-05-23", "url": "https://learn.microsoft.com/en-us/training/paths/ai-concepts/", "enrollmentStatus": "مخططة", "orderIndex": 15, "note": ""}, {"id": "M2", "platformId": "mslearn", "title": "Build foundational generative AI skills", "trackType": "self_paced", "language": "en", "estimatedMinutes": 150, "plannedSessions": 3, "plannedStart": "2027-05-23", "plannedEnd": "2027-05-25", "url": "https://learn.microsoft.com/en-us/training/paths/explore-microsoft-365-copilot-business-chat/", "enrollmentStatus": "مخططة", "orderIndex": 16, "note": "2.5 ساعة = 150 دقيقة"}, {"id": "M3", "platformId": "mslearn", "title": "Deploy Defender for IoT for OT monitoring", "trackType": "self_paced", "language": "en", "estimatedMinutes": 180, "plannedSessions": 4, "plannedStart": "2027-05-25", "plannedEnd": "2027-05-31", "url": "https://learn.microsoft.com/en-us/training/paths/defender-iot-deploy-ot-monitoring/", "enrollmentStatus": "مخططة", "orderIndex": 17, "note": ""}, {"id": "I1", "platformId": "ibm", "title": "Artificial Intelligence Fundamentals", "trackType": "self_paced", "language": "en", "estimatedMinutes": 600, "plannedSessions": 10, "plannedStart": "2027-05-31", "plannedEnd": "2027-06-15", "url": "https://skills.yourlearning.ibm.com/activity/PLAN-7913EE1DB030", "enrollmentStatus": "مخططة", "orderIndex": 18, "note": ""}, {"id": "I2", "platformId": "ibm", "title": "Data Fundamentals", "trackType": "self_paced", "language": "en", "estimatedMinutes": 420, "plannedSessions": 8, "plannedStart": "2027-06-15", "plannedEnd": "2027-06-28", "url": "https://skills.yourlearning.ibm.com/activity/PLAN-BC0FAEE8E439", "enrollmentStatus": "مخططة", "orderIndex": 19, "note": ""}, {"id": "I3", "platformId": "ibm", "title": "Project Management Fundamentals", "trackType": "self_paced", "language": "en", "estimatedMinutes": 420, "plannedSessions": 7, "plannedStart": "2027-06-28", "plannedEnd": "2027-07-07", "url": "https://skills.yourlearning.ibm.com/activity/PLAN-B2DE5C927EEC", "enrollmentStatus": "مخططة", "orderIndex": 20, "note": ""}, {"id": "C1", "platformId": "cisco", "title": "Introduction to IoT and Digital Transformation", "trackType": "self_paced", "language": "en", "estimatedMinutes": 360, "plannedSessions": 7, "plannedStart": "2027-07-07", "plannedEnd": "2027-07-19", "url": "https://www.netacad.com/courses/introduction-iot?courseLang=en-US", "enrollmentStatus": "مخططة", "orderIndex": 21, "note": ""}, {"id": "C2", "platformId": "cisco", "title": "Introduction to Data Science", "trackType": "self_paced", "language": "en", "estimatedMinutes": 360, "plannedSessions": 6, "plannedStart": "2027-07-19", "plannedEnd": "2027-07-27", "url": "https://www.netacad.com/courses/introduction-data-science?courseLang=en-US", "enrollmentStatus": "مخططة", "orderIndex": 22, "note": ""}, {"id": "C3", "platformId": "cisco", "title": "Python Essentials 1", "trackType": "self_paced", "language": "en", "estimatedMinutes": 1800, "plannedSessions": 29, "plannedStart": "2027-07-27", "plannedEnd": "2027-09-14", "url": "https://www.netacad.com/courses/python-essentials-1?courseLang=en-US", "enrollmentStatus": "مخططة", "orderIndex": 23, "note": ""}, {"id": "T1", "platformId": "tuwaiq", "title": "تحليل الأعمال في البيئة التقنية", "trackType": "cohort_program", "language": "ar", "estimatedMinutes": 0, "plannedSessions": 0, "plannedStart": "2027-01-03", "plannedEnd": "", "url": "https://tuwaiq.edu.sa", "enrollmentStatus": "تحت المراجعة", "orderIndex": 24, "note": "برنامج بمواعيد ثابتة (6–9 م) يأخذ الأولوية عند القبول؛ في أيامه يُكتفى بـ 15 دقيقة استرجاع للدورة الحالية."}], "weeks": [{"week": 1, "start": "2026-12-20", "end": "2026-12-24", "items": [{"courseId": "D1", "sessionsLabel": "جلسات 1–4 من 8"}], "thursdayReview": [{"courseId": "D1", "bucket": "this_week"}]}, {"week": 2, "start": "2026-12-27", "end": "2026-12-31", "items": [{"courseId": "D1", "sessionsLabel": "جلسات 5–8 من 8"}, {"courseId": "D2", "sessionsLabel": "جلسة 1 من 5"}], "thursdayReview": [{"courseId": "D1", "bucket": "this_week"}, {"courseId": "D2", "bucket": "this_week"}]}, {"week": 3, "start": "2027-01-03", "end": "2027-01-07", "items": [{"courseId": "D2", "sessionsLabel": "جلسات 2–5 من 5"}, {"courseId": "D3", "sessionsLabel": "جلسة 1 من 6"}], "thursdayReview": [{"courseId": "D1", "bucket": "week_ago"}, {"courseId": "D2", "bucket": "this_week"}, {"courseId": "D3", "bucket": "this_week"}]}, {"week": 4, "start": "2027-01-10", "end": "2027-01-14", "items": [{"courseId": "D3", "sessionsLabel": "جلسات 2–5 من 6"}], "thursdayReview": [{"courseId": "D2", "bucket": "week_ago"}, {"courseId": "D3", "bucket": "this_week"}]}, {"week": 5, "start": "2027-01-17", "end": "2027-01-21", "items": [{"courseId": "D3", "sessionsLabel": "جلسة 6 من 6"}, {"courseId": "D4", "sessionsLabel": "جلسات 1–4 من 6"}], "thursdayReview": [{"courseId": "D3", "bucket": "this_week"}, {"courseId": "D4", "bucket": "this_week"}]}, {"week": 6, "start": "2027-01-24", "end": "2027-01-28", "items": [{"courseId": "D4", "sessionsLabel": "جلسات 5–6 من 6"}, {"courseId": "E1", "sessionsLabel": "جلسات 1–3 من 6"}], "thursdayReview": [{"courseId": "D1", "bucket": "month_ago"}, {"courseId": "D3", "bucket": "week_ago"}, {"courseId": "D4", "bucket": "this_week"}, {"courseId": "E1", "bucket": "this_week"}]}, {"week": 7, "start": "2027-01-31", "end": "2027-02-04", "items": [{"courseId": "E1", "sessionsLabel": "جلسات 4–6 من 6"}, {"courseId": "E2", "sessionsLabel": "جلسات 1–2 من 7"}], "thursdayReview": [{"courseId": "D2", "bucket": "month_ago"}, {"courseId": "D4", "bucket": "week_ago"}, {"courseId": "E1", "bucket": "this_week"}, {"courseId": "E2", "bucket": "this_week"}]}, {"week": 8, "start": "2027-02-07", "end": "2027-02-11", "items": [{"courseId": "E2", "sessionsLabel": "جلسات 3–6 من 7"}], "thursdayReview": [{"courseId": "E1", "bucket": "week_ago"}, {"courseId": "E2", "bucket": "this_week"}]}, {"week": 9, "start": "2027-02-14", "end": "2027-02-18", "items": [{"courseId": "E2", "sessionsLabel": "جلسة 7 من 7"}, {"courseId": "E3", "sessionsLabel": "جلسات 1–4 من 6"}], "thursdayReview": [{"courseId": "D3", "bucket": "month_ago"}, {"courseId": "E2", "bucket": "this_week"}, {"courseId": "E3", "bucket": "this_week"}]}, {"week": 10, "start": "2027-02-21", "end": "2027-02-25", "items": [{"courseId": "E3", "sessionsLabel": "جلسات 5–6 من 6"}, {"courseId": "S1", "sessionsLabel": "جلسات 1–3 من 9"}], "thursdayReview": [{"courseId": "D4", "bucket": "month_ago"}, {"courseId": "E2", "bucket": "week_ago"}, {"courseId": "E3", "bucket": "this_week"}, {"courseId": "S1", "bucket": "this_week"}]}, {"week": 11, "start": "2027-02-28", "end": "2027-03-04", "items": [{"courseId": "S1", "sessionsLabel": "جلسات 4–7 من 9"}], "thursdayReview": [{"courseId": "E1", "bucket": "month_ago"}, {"courseId": "E3", "bucket": "week_ago"}, {"courseId": "S1", "bucket": "this_week"}]}, {"week": 12, "start": "2027-03-07", "end": "2027-03-11", "items": [{"courseId": "S1", "sessionsLabel": "جلسات 8–9 من 9"}, {"courseId": "S2", "sessionsLabel": "جلسات 1–3 من 5"}], "thursdayReview": [{"courseId": "S1", "bucket": "this_week"}, {"courseId": "S2", "bucket": "this_week"}]}, {"week": 13, "start": "2027-03-14", "end": "2027-03-18", "items": [{"courseId": "S2", "sessionsLabel": "جلسات 4–5 من 5"}, {"courseId": "S3", "sessionsLabel": "جلسات 1–3 من 6"}], "thursdayReview": [{"courseId": "E2", "bucket": "month_ago"}, {"courseId": "S1", "bucket": "week_ago"}, {"courseId": "S2", "bucket": "this_week"}, {"courseId": "S3", "bucket": "this_week"}]}, {"week": 14, "start": "2027-03-21", "end": "2027-03-25", "items": [{"courseId": "S3", "sessionsLabel": "جلسات 4–6 من 6"}, {"courseId": "R1", "sessionsLabel": "جلسات 1–2 من 6"}], "thursdayReview": [{"courseId": "E3", "bucket": "month_ago"}, {"courseId": "S2", "bucket": "week_ago"}, {"courseId": "S3", "bucket": "this_week"}, {"courseId": "R1", "bucket": "this_week"}]}, {"week": 15, "start": "2027-03-28", "end": "2027-04-01", "items": [{"courseId": "R1", "sessionsLabel": "جلسات 3–6 من 6"}], "thursdayReview": [{"courseId": "S3", "bucket": "week_ago"}, {"courseId": "R1", "bucket": "this_week"}]}, {"week": 16, "start": "2027-04-04", "end": "2027-04-08", "items": [{"courseId": "R2", "sessionsLabel": "جلسات 1–4 من 6"}], "thursdayReview": [{"courseId": "S1", "bucket": "month_ago"}, {"courseId": "R1", "bucket": "week_ago"}, {"courseId": "R2", "bucket": "this_week"}]}, {"week": 17, "start": "2027-04-11", "end": "2027-04-15", "items": [{"courseId": "R2", "sessionsLabel": "جلسات 5–6 من 6"}, {"courseId": "R3", "sessionsLabel": "جلسات 1–3 من 7"}], "thursdayReview": [{"courseId": "S2", "bucket": "month_ago"}, {"courseId": "R2", "bucket": "this_week"}, {"courseId": "R3", "bucket": "this_week"}]}, {"week": 18, "start": "2027-04-18", "end": "2027-04-22", "items": [{"courseId": "R3", "sessionsLabel": "جلسات 4–7 من 7"}, {"courseId": "R4", "sessionsLabel": "جلسة 1 من 14"}], "thursdayReview": [{"courseId": "S3", "bucket": "month_ago"}, {"courseId": "R2", "bucket": "week_ago"}, {"courseId": "R3", "bucket": "this_week"}, {"courseId": "R4", "bucket": "this_week"}]}, {"week": 19, "start": "2027-04-25", "end": "2027-04-29", "items": [{"courseId": "R4", "sessionsLabel": "جلسات 2–5 من 14"}], "thursdayReview": [{"courseId": "R1", "bucket": "month_ago"}, {"courseId": "R3", "bucket": "week_ago"}, {"courseId": "R4", "bucket": "this_week"}]}, {"week": 20, "start": "2027-05-02", "end": "2027-05-06", "items": [{"courseId": "R4", "sessionsLabel": "جلسات 6–9 من 14"}], "thursdayReview": [{"courseId": "R4", "bucket": "this_week"}]}, {"week": 21, "start": "2027-05-09", "end": "2027-05-13", "items": [{"courseId": "R4", "sessionsLabel": "جلسات 10–13 من 14"}], "thursdayReview": [{"courseId": "R2", "bucket": "month_ago"}, {"courseId": "R4", "bucket": "this_week"}]}, {"week": 22, "start": "2027-05-16", "end": "2027-05-20", "items": [{"courseId": "R4", "sessionsLabel": "جلسة 14 من 14"}, {"courseId": "M1", "sessionsLabel": "جلسات 1–4 من 5"}], "thursdayReview": [{"courseId": "R3", "bucket": "month_ago"}, {"courseId": "R4", "bucket": "this_week"}, {"courseId": "M1", "bucket": "this_week"}]}, {"week": 23, "start": "2027-05-23", "end": "2027-05-27", "items": [{"courseId": "M1", "sessionsLabel": "جلسة 5 من 5"}, {"courseId": "M2", "sessionsLabel": "جلسات 1–3 من 3"}, {"courseId": "M3", "sessionsLabel": "جلسات 1–2 من 4"}], "thursdayReview": [{"courseId": "R4", "bucket": "week_ago"}, {"courseId": "M1", "bucket": "this_week"}, {"courseId": "M2", "bucket": "this_week"}, {"courseId": "M3", "bucket": "this_week"}]}, {"week": 24, "start": "2027-05-30", "end": "2027-06-03", "items": [{"courseId": "M3", "sessionsLabel": "جلسات 3–4 من 4"}, {"courseId": "I1", "sessionsLabel": "جلسات 1–3 من 10"}], "thursdayReview": [{"courseId": "M1", "bucket": "week_ago"}, {"courseId": "M2", "bucket": "week_ago"}, {"courseId": "M3", "bucket": "this_week"}, {"courseId": "I1", "bucket": "this_week"}]}, {"week": 25, "start": "2027-06-06", "end": "2027-06-10", "items": [{"courseId": "I1", "sessionsLabel": "جلسات 4–7 من 10"}], "thursdayReview": [{"courseId": "M3", "bucket": "week_ago"}, {"courseId": "I1", "bucket": "this_week"}]}, {"week": 26, "start": "2027-06-13", "end": "2027-06-17", "items": [{"courseId": "I1", "sessionsLabel": "جلسات 8–10 من 10"}, {"courseId": "I2", "sessionsLabel": "جلسات 1–2 من 8"}], "thursdayReview": [{"courseId": "R4", "bucket": "month_ago"}, {"courseId": "I1", "bucket": "this_week"}, {"courseId": "I2", "bucket": "this_week"}]}, {"week": 27, "start": "2027-06-20", "end": "2027-06-24", "items": [{"courseId": "I2", "sessionsLabel": "جلسات 3–6 من 8"}], "thursdayReview": [{"courseId": "M1", "bucket": "month_ago"}, {"courseId": "M2", "bucket": "month_ago"}, {"courseId": "I1", "bucket": "week_ago"}, {"courseId": "I2", "bucket": "this_week"}]}, {"week": 28, "start": "2027-06-27", "end": "2027-07-01", "items": [{"courseId": "I2", "sessionsLabel": "جلسات 7–8 من 8"}, {"courseId": "I3", "sessionsLabel": "جلسات 1–3 من 7"}], "thursdayReview": [{"courseId": "M3", "bucket": "month_ago"}, {"courseId": "I2", "bucket": "this_week"}, {"courseId": "I3", "bucket": "this_week"}]}, {"week": 29, "start": "2027-07-04", "end": "2027-07-08", "items": [{"courseId": "I3", "sessionsLabel": "جلسات 4–7 من 7"}, {"courseId": "C1", "sessionsLabel": "جلسة 1 من 7"}], "thursdayReview": [{"courseId": "I2", "bucket": "week_ago"}, {"courseId": "I3", "bucket": "this_week"}, {"courseId": "C1", "bucket": "this_week"}]}, {"week": 30, "start": "2027-07-11", "end": "2027-07-15", "items": [{"courseId": "C1", "sessionsLabel": "جلسات 2–5 من 7"}], "thursdayReview": [{"courseId": "I1", "bucket": "month_ago"}, {"courseId": "I3", "bucket": "week_ago"}, {"courseId": "C1", "bucket": "this_week"}]}, {"week": 31, "start": "2027-07-18", "end": "2027-07-22", "items": [{"courseId": "C1", "sessionsLabel": "جلسات 6–7 من 7"}, {"courseId": "C2", "sessionsLabel": "جلسات 1–3 من 6"}], "thursdayReview": [{"courseId": "C1", "bucket": "this_week"}, {"courseId": "C2", "bucket": "this_week"}]}, {"week": 32, "start": "2027-07-25", "end": "2027-07-29", "items": [{"courseId": "C2", "sessionsLabel": "جلسات 4–6 من 6"}, {"courseId": "C3", "sessionsLabel": "جلسات 1–2 من 29"}], "thursdayReview": [{"courseId": "I2", "bucket": "month_ago"}, {"courseId": "C1", "bucket": "week_ago"}, {"courseId": "C2", "bucket": "this_week"}, {"courseId": "C3", "bucket": "this_week"}]}, {"week": 33, "start": "2027-08-01", "end": "2027-08-05", "items": [{"courseId": "C3", "sessionsLabel": "جلسات 3–6 من 29"}], "thursdayReview": [{"courseId": "I3", "bucket": "month_ago"}, {"courseId": "C2", "bucket": "week_ago"}, {"courseId": "C3", "bucket": "this_week"}]}, {"week": 34, "start": "2027-08-08", "end": "2027-08-12", "items": [{"courseId": "C3", "sessionsLabel": "جلسات 7–10 من 29"}], "thursdayReview": [{"courseId": "C3", "bucket": "this_week"}]}, {"week": 35, "start": "2027-08-15", "end": "2027-08-19", "items": [{"courseId": "C3", "sessionsLabel": "جلسات 11–14 من 29"}], "thursdayReview": [{"courseId": "C1", "bucket": "month_ago"}, {"courseId": "C3", "bucket": "this_week"}]}, {"week": 36, "start": "2027-08-22", "end": "2027-08-26", "items": [{"courseId": "C3", "sessionsLabel": "جلسات 15–18 من 29"}], "thursdayReview": [{"courseId": "C2", "bucket": "month_ago"}, {"courseId": "C3", "bucket": "this_week"}]}, {"week": 37, "start": "2027-08-29", "end": "2027-09-02", "items": [{"courseId": "C3", "sessionsLabel": "جلسات 19–22 من 29"}], "thursdayReview": [{"courseId": "C3", "bucket": "this_week"}]}, {"week": 38, "start": "2027-09-05", "end": "2027-09-09", "items": [{"courseId": "C3", "sessionsLabel": "جلسات 23–26 من 29"}], "thursdayReview": [{"courseId": "C3", "bucket": "this_week"}]}, {"week": 39, "start": "2027-09-12", "end": "2027-09-14", "items": [{"courseId": "C3", "sessionsLabel": "جلسات 27–29 من 29"}], "thursdayReview": []}]};
+
+    const STORAGE_KEY_SETTINGS = 'mlt_settings_v1';
+    const STORAGE_KEY_STATE_FB = 'mlt_state_fallback_v1';
+    const STORAGE_KEY_PENDING_RETURN = 'mlt_pending_return_v1';
+    const DB_NAME = 'motaalem_pwa_db';
+    const DB_VERSION = 1;
+
+    const FEATURE_DEFS = [
+      { key: 'videoPlayer',       title: 'مشغّل الفيديو المضمّن والتتبع التلقائي', desc: 'لروابط YouTube وملفات MP4/WebM فقط مع شريط آخر موضع توقف' },
+      { key: 'sessionTimer',      title: 'المؤقت الموجّه للجلسة اليومية',         desc: 'مراحل 10 د استرجاع / 65 د محتوى جديد / 15 د اختبار ذاتي' },
+      { key: 'retrievalNotebook', title: 'دفتر أسئلة الاسترجاع الذاتي',           desc: 'تخزين 3–5 أسئلة لكل درس مع إخفاء الإجابة حتى النقر' },
+      { key: 'thursdayReview',    title: 'محرك مراجعة الخميس المتباعدة',          desc: 'تتبع مراجعة هذا الأسبوع، وبعد أسبوع، وبعد شهر' },
+      { key: 'weeklySchedule',    title: 'الجدول الأسبوعي والتحكم في التقديم/التعويض', desc: 'عرض الأسابيع الـ 39 (السابق / الحالي / التالي)' },
+      { key: 'platformCards',     title: 'بطاقات المنصات وتلميحات الدخول',        desc: 'اسم المستخدم/البريد + زر نسخ فقط (بلا كلمات مرور)' },
+      { key: 'analytics',         title: 'التحليلات التفصيلية',                   desc: 'الدقائق المسجّلة، السلسلة اليومية، ونسبة كل منصة' },
+      { key: 'syncPanel',         title: 'مؤشر المزامنة وطابور عدم الاتصال',      desc: 'إعداد Google Apps Script والتصدير/الاستيراد JSON/CSV' },
+      { key: 'courseEditing',     title: 'تعديل أسماء الدورات وإعادة ترتيبها',    desc: 'إظهار زر تعديل على كل بطاقة دورة' }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      theme: 'light',
+      timeFormat: 'hm',        // 'hm' | 'decimal'
+      countScope: 'self_paced_only', // 'self_paced_only' | 'all_items'
+      videoThresholdPct: 90,
+      timerSound: true,
+      scheduleOffsetWeeks: 0,
+      syncUrl: '',
+      syncToken: '',
+      features: {
+        videoPlayer: true,
+        sessionTimer: true,
+        retrievalNotebook: true,
+        thursdayReview: true,
+        weeklySchedule: true,
+        platformCards: true,
+        analytics: true,
+        syncPanel: true,
+        courseEditing: true
+      }
+    };
+
+    const SESSION_TYPE_LABELS = {
+      retrieval: 'استرجاع',
+      new_content: 'محتوى جديد',
+      self_test: 'اختبار ذاتي',
+      spaced_review: 'مراجعة الخميس',
+      catchup: 'تعويض'
+    };
+
+    const BUCKET_LABELS = {
+      this_week: 'هذا الأسبوع',
+      week_ago: 'بعد أسبوع',
+      month_ago: 'بعد شهر',
+      mastered: 'متقن'
+    };
+
+    let state = {
+      settings: structuredClone(DEFAULT_SETTINGS),
+      logs: [],
+      courseOverrides: {},  // { [id]: { title?, orderIndex?, url?, enrollmentStatus? } }
+      platformHints: {},    // { [platformId]: string } — NEVER passwords
+      videoProgress: {},    // { [courseId]: { videoId, kind, url, title, lastPos, duration, watchedSec, completed, watchedBuckets, updatedAt } }
+      retrievalCards: [],
+      reviewChecks: {},     // { [`w${week}_${cid}_${bucket}`]: true }
+      syncQueue: [],        // array of eventIds waiting to push
+      ui: {
+        activeTab: 'today',
+        platformFilter: 'all',
+        retrievalFilter: 'all',
+        selectedWeek: 1,
+        search: '',
+        revealedCards: {}
+      }
+    };
+
+    let db = null;
+    let dbAvailable = false;
+
+    // --------------------------------------------------------------
+    // Utilities (BiDi, Time Formatting, Safe HTML, Riyadh timestamps)
+    // --------------------------------------------------------------
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function bi(val) {
+      return `<bdi dir="ltr">${esc(val)}</bdi>`;
+    }
+
+    /**
+     * Exact duration formatter (stores exact seconds -> formats without misleading rounding).
+     * Examples (hm): 90 min -> "1 س 30 د", 150 min -> "2 س 30 د", 8.5 min -> "8.5 د", 0 -> "0 د"
+     * Examples (decimal): 90 min -> "1.5 س", 150 min -> "2.5 س", 45 min -> "0.75 س"
+     */
+    function formatDurationSeconds(seconds, mode) {
+      mode = mode || state.settings.timeFormat || 'hm';
+      const sec = Math.max(0, Number(seconds) || 0);
+      const totalMin = sec / 60;
+      if (mode === 'decimal') {
+        if (totalMin === 0) return '0 د';
+        const hrs = Math.round((totalMin / 60) * 100) / 100;
+        if (hrs < 0.25 && totalMin < 15) {
+          const rm = Math.round(totalMin * 10) / 10;
+          return `${rm} د`;
+        }
+        return `${hrs} س`;
+      }
+      // hm mode
+      if (totalMin === 0) return '0 د';
+      let h = Math.floor(totalMin / 60);
+      let m = Math.round((totalMin - h * 60) * 10) / 10;
+      if (m >= 60) { h += 1; m = 0; }
+      const mStr = Number.isInteger(m) ? String(m) : String(m);
+      if (h > 0 && m > 0) return `${h} س ${mStr} د`;
+      if (h > 0) return `${h} س`;
+      return `${mStr} د`;
+    }
+
+    function formatMin(minutes, mode) {
+      return formatDurationSeconds((Number(minutes) || 0) * 60, mode);
+    }
+
+    function nowRiyadhString() {
+      try {
+        const d = new Date();
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Riyadh',
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', hour12: false
+        }).formatToParts(d);
+        const get = (t) => (parts.find(p => p.type === t) || {}).value || '';
+        return `${get('year')}-${get('month')}-${get('day')} ${get('hour')}:${get('minute')}`;
+      } catch {
+        return new Date().toISOString().slice(0, 16).replace('T', ' ');
+      }
+    }
+
+    function todayRiyadhIso() {
+      return nowRiyadhString().slice(0, 10);
+    }
+
+    function formatShortDate(iso) {
+      if (!iso) return '—';
+      const [y, m, d] = iso.split('-');
+      return `${Number(d)}/${Number(m)}`;
+    }
+
+    function formatFullDate(iso) {
+      if (!iso) return '—';
+      const [y, m, d] = iso.split('-');
+      return `${Number(d)}/${Number(m)}/${y}`;
+    }
+
+    function genId(prefix) {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    // --------------------------------------------------------------
+    // Persistence: IndexedDB with graceful localStorage fallback
+    // --------------------------------------------------------------
+    function openIDB() {
+      return new Promise((resolve) => {
+        if (!('indexedDB' in window)) return resolve(false);
+        try {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const d = e.target.result;
+            if (!d.objectStoreNames.contains('kv')) d.createObjectStore('kv');
+          };
+          req.onsuccess = (e) => {
+            db = e.target.result;
+            dbAvailable = true;
+            resolve(true);
+          };
+          req.onerror = () => resolve(false);
+        } catch {
+          resolve(false);
+        }
+      });
+    }
+
+    function idbGet(key) {
+      return new Promise((resolve) => {
+        if (!dbAvailable || !db) return resolve(null);
+        try {
+          const tx = db.transaction('kv', 'readonly');
+          const req = tx.objectStore('kv').get(key);
+          req.onsuccess = () => resolve(req.result ?? null);
+          req.onerror = () => resolve(null);
+        } catch { resolve(null); }
+      });
+    }
+
+    function idbSet(key, val) {
+      return new Promise((resolve) => {
+        if (!dbAvailable || !db) return resolve(false);
+        try {
+          const tx = db.transaction('kv', 'readwrite');
+          tx.objectStore('kv').put(val, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch { resolve(false); }
+      });
+    }
+
+    async function loadPersistedState() {
+      try {
+        const sRaw = localStorage.getItem(STORAGE_KEY_SETTINGS);
+        if (sRaw) {
+          const parsed = JSON.parse(sRaw);
+          state.settings = Object.assign({}, structuredClone(DEFAULT_SETTINGS), parsed);
+          state.settings.features = Object.assign({}, DEFAULT_SETTINGS.features, (parsed.features || {}));
+        }
+      } catch {}
+
+      let snapshot = null;
+      await openIDB();
+      if (dbAvailable) {
+        snapshot = await idbGet('appState');
+      }
+      if (!snapshot) {
+        try {
+          const fb = localStorage.getItem(STORAGE_KEY_STATE_FB);
+          if (fb) snapshot = JSON.parse(fb);
+        } catch {}
+      }
+      if (snapshot && typeof snapshot === 'object') {
+        state.logs = Array.isArray(snapshot.logs) ? snapshot.logs : [];
+        state.courseOverrides = snapshot.courseOverrides || {};
+        state.platformHints = snapshot.platformHints || {};
+        state.videoProgress = snapshot.videoProgress || {};
+        state.retrievalCards = Array.isArray(snapshot.retrievalCards) ? snapshot.retrievalCards : [];
+        state.reviewChecks = snapshot.reviewChecks || {};
+        state.syncQueue = Array.isArray(snapshot.syncQueue) ? snapshot.syncQueue : [];
+      }
+    }
+
+    function persistSettings() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(state.settings));
+      } catch {}
+    }
+
+    async function persistData() {
+      const payload = {
+        logs: state.logs,
+        courseOverrides: state.courseOverrides,
+        platformHints: state.platformHints,
+        videoProgress: state.videoProgress,
+        retrievalCards: state.retrievalCards,
+        reviewChecks: state.reviewChecks,
+        syncQueue: state.syncQueue
+      };
+      if (dbAvailable) {
+        await idbSet('appState', payload);
+      }
+      try {
+        // lightweight fallback copy
+        localStorage.setItem(STORAGE_KEY_STATE_FB, JSON.stringify(payload));
+      } catch {}
+    }
+
+    // --------------------------------------------------------------
+    // Unified Derived Data Helpers (single source of truth!)
+    // --------------------------------------------------------------
+    function getPlatforms() {
+      return BASE_DATA.platforms;
+    }
+
+    function getPlatformById(id) {
+      return BASE_DATA.platforms.find(p => p.id === id) || { id, nameAr: id, nameEn: id, color: '#64748B', defaultHint: '' };
+    }
+
+    function getCourses() {
+      return BASE_DATA.courses
+        .map(c => {
+          const ov = state.courseOverrides[c.id] || {};
+          return Object.assign({}, c, {
+            title: ov.title || c.title,
+            orderIndex: Number.isFinite(ov.orderIndex) ? ov.orderIndex : c.orderIndex,
+            url: ov.url !== undefined ? ov.url : c.url,
+            enrollmentStatus: ov.enrollmentStatus || c.enrollmentStatus
+          });
+        })
+        .sort((a, b) => a.orderIndex - b.orderIndex);
+    }
+
+    function getCourseById(id) {
+      return getCourses().find(c => c.id === id) || null;
+    }
+
+    function getCourseStats(courseId) {
+      const logs = state.logs.filter(l => l.courseId === courseId);
+      let totalSeconds = 0;
+      let pct = 0;
+      let lastLesson = '';
+      let lastLessonUrl = '';
+      let lastUpdated = '';
+      let status = '';
+      logs.forEach(l => {
+        totalSeconds += Number(l.durationSeconds) || 0;
+        const p = Number(l.percentComplete) || 0;
+        if (p >= pct) pct = Math.min(100, p);
+        if (!lastUpdated || (l.timestampRiyadh || '') >= lastUpdated) {
+          lastUpdated = l.timestampRiyadh || '';
+          if (l.lastLessonTitle) lastLesson = l.lastLessonTitle;
+          if (l.lastLessonUrl) lastLessonUrl = l.lastLessonUrl;
+          if (l.status) status = l.status;
+        }
+      });
+      if (!status) {
+        const c = getCourseById(courseId);
+        status = pct >= 100 ? 'مكتملة' : (totalSeconds > 0 ? 'جارية' : (c ? c.enrollmentStatus : 'مخططة'));
+      }
+      if (pct >= 100) status = 'مكتملة';
+      return { totalSeconds, pct, lastLesson, lastLessonUrl, lastUpdated, status, count: logs.length };
+    }
+
+    function getScopedTotals() {
+      const all = getCourses();
+      const scope = state.settings.countScope;
+      const scoped = scope === 'all_items' ? all : all.filter(c => c.trackType === 'self_paced');
+      const platformIds = new Set(scoped.map(c => c.platformId));
+      const cohortCount = all.filter(c => c.trackType === 'cohort_program').length;
+      const completedCount = scoped.filter(c => getCourseStats(c.id).pct >= 100).length;
+      const totalLoggedSec = state.logs.reduce((s, l) => s + (Number(l.durationSeconds) || 0), 0);
+      const totalEstimatedSec = all
+        .filter(c => c.trackType === 'self_paced')
+        .reduce((s, c) => s + c.estimatedMinutes * 60, 0);
+      const avgPct = scoped.length
+        ? Math.round(scoped.reduce((s, c) => s + getCourseStats(c.id).pct, 0) / scoped.length)
+        : 0;
+      const remainingSec = Math.max(0, totalEstimatedSec - totalLoggedSec);
+      return {
+        scopedCount: scoped.length,
+        platformCount: platformIds.size,
+        cohortCount,
+        completedCount,
+        totalLoggedSec,
+        totalEstimatedSec,
+        remainingSec,
+        avgPct
+      };
+    }
+
+    function computeStreakDays() {
+      if (!state.logs.length) return 0;
+      const days = new Set(state.logs.map(l => (l.timestampRiyadh || '').slice(0, 10)).filter(Boolean));
+      const today = todayRiyadhIso();
+      let cur = new Date(today + 'T12:00:00Z');
+      // If today has no log yet, allow checking from yesterday
+      if (!days.has(today)) {
+        cur.setUTCDate(cur.getUTCDate() - 1);
+      }
+      let streak = 0;
+      while (true) {
+        const iso = cur.toISOString().slice(0, 10);
+        if (days.has(iso)) {
+          streak++;
+          cur.setUTCDate(cur.getUTCDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function getCurrentPlannedWeekIndex() {
+      const today = todayRiyadhIso();
+      const offset = Number(state.settings.scheduleOffsetWeeks) || 0;
+      let idx = 1;
+      for (const w of BASE_DATA.weeks) {
+        if (today >= w.start && today <= w.end) { idx = w.week; break; }
+        if (today > w.end) idx = w.week;
+      }
+      return Math.max(1, Math.min(BASE_DATA.weeks.length, idx + offset));
+    }
+
+    // --------------------------------------------------------------
+    // Sync Client (Google Apps Script Web App — text/plain to skip OPTIONS)
+    // --------------------------------------------------------------
+    function updateSyncPill() {
+      const dot = document.getElementById('header-sync-dot');
+      const txt = document.getElementById('header-sync-text');
+      const qBadge = document.getElementById('sync-queue-badge');
+      const qLen = state.syncQueue.length;
+      if (qBadge) qBadge.innerHTML = `الطابور: ${bi(qLen)}`;
+
+      dot.className = 'sync-dot';
+      if (!state.settings.syncUrl) {
+        txt.textContent = qLen ? `محلي (${qLen})` : 'محلي فقط';
+        return;
+      }
+      if (!navigator.onLine) {
+        dot.classList.add('pending');
+        txt.textContent = `دون اتصال (${qLen})`;
+        return;
+      }
+      if (qLen > 0) {
+        dot.classList.add('pending');
+        txt.textContent = `بانتظار (${qLen})`;
+      } else {
+        dot.classList.add('ok');
+        txt.textContent = 'متزامن';
+      }
+    }
+
+    async function flushSyncQueue(silent) {
+      const url = (state.settings.syncUrl || '').trim();
+      const token = (state.settings.syncToken || '').trim();
+      if (!url || !token) {
+        if (!silent) showToast('أدخل رابط Apps Script ورمز API_TOKEN أولاً');
+        updateSyncPill();
+        return;
+      }
+      if (!navigator.onLine) {
+        if (!silent) showToast('لا يوجد اتصال؛ حُفظ السجل في طابور عدم الاتصال');
+        updateSyncPill();
+        return;
+      }
+      if (!state.syncQueue.length) {
+        const unsynced = state.logs.filter(l => l.syncState !== 'synced');
+        if (!silent && unsynced.length) {
+          state.syncQueue = unsynced.map(l => l.eventId);
+        } else {
+          if (!silent) showToast('لا توجد سجلات معلّقة في الطابور');
+          updateSyncPill();
+          return;
+        }
+      }
+
+      const pendingLogs = state.logs.filter(l => state.syncQueue.includes(l.eventId));
+      const entries = pendingLogs.map(l => {
+        const c = getCourseById(l.courseId);
+        const p = c ? getPlatformById(c.platformId) : { nameAr: '' };
+        return {
+          eventId: l.eventId,
+          timestampRiyadh: l.timestampRiyadh,
+          courseId: l.courseId,
+          platformName: p.nameAr,
+          courseTitle: c ? c.title : l.courseId,
+          sessionTypeLabel: SESSION_TYPE_LABELS[l.sessionType] || l.sessionType,
+          percentComplete: l.percentComplete,
+          lastLessonTitle: l.lastLessonTitle || '',
+          lastLessonUrl: l.lastLessonUrl || '',
+          status: l.status,
+          durationMinutes: Math.round(((Number(l.durationSeconds) || 0) / 60) * 100) / 100,
+          trackingSource: l.trackingSource || 'manual',
+          note: l.note || ''
+        };
+      });
+
+      const statusEl = document.getElementById('sync-status-detail');
+      if (statusEl) statusEl.textContent = 'جارٍ إرسال الطابور...';
+
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ token, action: 'append_log', entries })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          const sentIds = new Set(entries.map(e => e.eventId));
+          state.syncQueue = state.syncQueue.filter(id => !sentIds.has(id));
+          state.logs.forEach(l => {
+            if (sentIds.has(l.eventId)) l.syncState = 'synced';
+          });
+          await persistData();
+          if (statusEl) statusEl.textContent = `نجحت المزامنة: أُضيف ${data.added || 0} وتُخطي ${data.duplicates || 0} مكرر.`;
+          if (!silent) showToast(`تمت مزامنة ${entries.length} سجل بنجاح`);
+        } else {
+          if (statusEl) statusEl.textContent = `فشلت المزامنة: ${(data && data.error) || 'استجابة غير متوقعة'}`;
+          if (!silent) showToast('تعذّرت المزامنة — السجل محفوظ محلياً');
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'تعذّر الوصول للرابط (تحقق من CORS أو الشبكة). السجلات محفوظة محلياً.';
+        if (!silent) showToast('بقي السجل في طابور عدم الاتصال');
+      }
+      updateSyncPill();
+      renderRecentLogs();
+    }
+
+    async function testSyncConnection() {
+      const url = (document.getElementById('sync-url').value || '').trim();
+      const token = (document.getElementById('sync-token').value || '').trim();
+      state.settings.syncUrl = url;
+      state.settings.syncToken = token;
+      persistSettings();
+      const statusEl = document.getElementById('sync-status-detail');
+      if (!url || !token) {
+        statusEl.textContent = 'أُعيد الضبط إلى الوضع المحلي فقط.';
+        updateSyncPill();
+        return;
+      }
+      statusEl.textContent = 'جارٍ اختبار الاتصال...';
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ token, action: 'ping' })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          statusEl.textContent = 'الاتصال ناجح ومصرّح به! جاهز للمزامنة.';
+          showToast('تم الاتصال بجدول التعلم بنجاح');
+        } else {
+          statusEl.textContent = `رُفض الاتصال: ${(data && data.error) || 'تحقق من رمز API_TOKEN'}`;
+        }
+      } catch {
+        statusEl.textContent = 'فشل الاتصال الشبكي بالرابط. تأكد من نشر Web App بصلاحية Anyone ومن الشبكة.';
+      }
+      updateSyncPill();
+    }
+
+    // --------------------------------------------------------------
+    // Timer Engine (10 / 65 / 15 min) with optional Web Audio chime
+    // --------------------------------------------------------------
+    const TIMER_PHASES = {
+      retrieval:   { label: 'استرجاع',   seconds: 10 * 60, hint: 'قبل فتح الدورة، اكتب من ذاكرتك أهم 3 أفكار من الجلسة السابقة، ثم صحّح من ملاحظاتك.' },
+      new_content: { label: 'محتوى جديد', seconds: 65 * 60, hint: 'شاهد أو اقرأ الدرس، وكل 15 إلى 20 دقيقة توقّف واشرح الفكرة بصوتك أو في سطرين دون نظر.' },
+      self_test:   { label: 'اختبار ذاتي', seconds: 15 * 60, hint: 'اكتب من 3 إلى 5 أسئلة في دفتر الاسترجاع، وجاوبها دون فتح المادة، ثم صحّح.' }
+    };
+    let timer = {
+      phase: 'retrieval',
+      total: 10 * 60,
+      remaining: 10 * 60,
+      elapsedTotal: 0,
+      running: false,
+      intervalId: null,
+      lastTickMs: 0
+    };
+
+    function playChime() {
+      if (!state.settings.timerSound) return;
+      try {
+        if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + i * 0.18 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.35);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.18);
+          osc.stop(ctx.currentTime + i * 0.18 + 0.4);
+        });
+      } catch {}
+    }
+
+    function renderTimer() {
+      const m = Math.floor(timer.remaining / 60);
+      const s = timer.remaining % 60;
+      document.getElementById('timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      const elapsedPhaseMin = Math.round(((timer.total - timer.remaining) / 60) * 10) / 10;
+      const totalPhaseMin = Math.round(timer.total / 60);
+      document.getElementById('timer-progress-text').innerHTML =
+        `مضى ${bi(elapsedPhaseMin)} من ${bi(totalPhaseMin)} دقيقة في هذه المرحلة`;
+      document.getElementById('timer-start-btn').textContent = timer.running ? 'إيقاف مؤقت' : 'ابدأ';
+      document.getElementById('timer-hint').textContent = TIMER_PHASES[timer.phase].hint;
+      document.querySelectorAll('.phase-btn').forEach(b => b.classList.toggle('active', b.dataset.phase === timer.phase));
+    }
+
+    function setTimerPhase(phase) {
+      if (!TIMER_PHASES[phase]) return;
+      clearInterval(timer.intervalId);
+      timer.running = false;
+      timer.phase = phase;
+      timer.total = TIMER_PHASES[phase].seconds;
+      timer.remaining = timer.total;
+      renderTimer();
+    }
+
+    function toggleTimer() {
+      if (timer.running) {
+        clearInterval(timer.intervalId);
+        timer.running = false;
+        renderTimer();
+        return;
+      }
+      if (timer.remaining <= 0) timer.remaining = timer.total;
+      timer.running = true;
+      timer.lastTickMs = Date.now();
+      timer.intervalId = setInterval(() => {
+        const now = Date.now();
+        const deltaSec = Math.max(1, Math.floor((now - timer.lastTickMs) / 1000));
+        timer.lastTickMs = now;
+        timer.remaining = Math.max(0, timer.remaining - deltaSec);
+        timer.elapsedTotal += deltaSec;
+        renderTimer();
+        if (timer.remaining <= 0) {
+          clearInterval(timer.intervalId);
+          timer.running = false;
+          playChime();
+          showToast(`انتهت مرحلة «${TIMER_PHASES[timer.phase].label}»!`);
+          renderTimer();
+        }
+      }, 1000);
+      renderTimer();
+    }
+
+    // --------------------------------------------------------------
+    // Embedded Video Player & True Auto-Tracking (YouTube IFrame + HTML5)
+    // --------------------------------------------------------------
+    let videoCtx = {
+      courseId: null,
+      videoId: '',
+      kind: '',
+      url: '',
+      title: '',
+      ytPlayer: null,
+      htmlVideo: null,
+      pollId: null,
+      watchedSet: new Set(),
+      duration: 0,
+      lastPos: 0,
+      completed: false
+    };
+
+    function parseVideoInput(url) {
+      const u = (url || '').trim();
+      if (!u) return null;
+      // Direct HTML5 video
+      if (/\.(mp4|webm|ogg|m4v)(\?.*)?$/i.test(u)) {
+        return { kind: 'html5', videoId: u, url: u };
+      }
+      // YouTube patterns
+      let m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?.*?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+      if (m) return { kind: 'youtube', videoId: m[1], url: u };
+      return null;
+    }
+
+    let ytApiPromise = null;
+    function loadYouTubeApi() {
+      if (window.YT && window.YT.Player) return Promise.resolve(true);
+      if (ytApiPromise) return ytApiPromise;
+      ytApiPromise = new Promise((resolve) => {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.onerror = () => resolve(false);
+        const prev = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          if (typeof prev === 'function') prev();
+          resolve(true);
+        };
+        document.head.appendChild(tag);
+        setTimeout(() => resolve(Boolean(window.YT && window.YT.Player)), 8000);
+      });
+      return ytApiPromise;
+    }
+
+    function teardownVideo() {
+      saveVideoSnapshot();
+      clearInterval(videoCtx.pollId);
+      videoCtx.pollId = null;
+      try { if (videoCtx.ytPlayer && videoCtx.ytPlayer.destroy) videoCtx.ytPlayer.destroy(); } catch {}
+      videoCtx.ytPlayer = null;
+      videoCtx.htmlVideo = null;
+      const stage = document.getElementById('video-stage');
+      if (stage) stage.innerHTML = '';
+      videoCtx.videoId = '';
+      videoCtx.kind = '';
+      videoCtx.url = '';
+      videoCtx.title = '';
+    }
+
+    function saveVideoSnapshot() {
+      if (!videoCtx.courseId || !videoCtx.videoId) return;
+      const dur = videoCtx.duration || 0;
+      const watchedSec = videoCtx.watchedSet.size;
+      const thresh = Number(state.settings.videoThresholdPct) || 90;
+      const pct = dur > 0 ? Math.min(100, Math.round((watchedSec / dur) * 100)) : 0;
+      if (pct >= thresh) videoCtx.completed = true;
+      const prev = state.videoProgress[videoCtx.courseId] || {};
+      state.videoProgress[videoCtx.courseId] = {
+        courseId: videoCtx.courseId,
+        videoId: videoCtx.videoId,
+        kind: videoCtx.kind,
+        url: videoCtx.url || prev.url || '',
+        title: videoCtx.title || prev.title || 'فيديو مضمّن',
+        lastPos: Math.round(videoCtx.lastPos),
+        duration: Math.round(dur),
+        watchedSec,
+        watchedBuckets: Array.from(videoCtx.watchedSet).slice(0, 7200),
+        completed: videoCtx.completed,
+        thresholdPct: thresh,
+        updatedAt: nowRiyadhString()
+      };
+      persistData();
+      updateVideoUI(pct, watchedSec, dur);
+      renderLastVideoCard();
+    }
+
+    function updateVideoUI(pct, watchedSec, dur) {
+      document.getElementById('video-track-pct').innerHTML = bi(`${pct}%`);
+      const bar = document.getElementById('video-track-bar');
+      bar.style.width = `${pct}%`;
+      bar.classList.toggle('done', videoCtx.completed);
+      document.getElementById('video-track-status').textContent = videoCtx.completed
+        ? 'مكتمل تلقائياً ✓'
+        : 'تتبع تلقائي نشط (مع استبعاد القفز السريع)';
+      document.getElementById('video-track-detail').innerHTML =
+        `المشاهدة الفعلية: ${bi(formatDurationSeconds(watchedSec))} · آخر موضع: ${bi(formatDurationSeconds(videoCtx.lastPos))}` +
+        (dur > 0 ? ` من ${bi(formatDurationSeconds(dur))}` : '');
+    }
+
+    function openVideoModal(courseId) {
+      const c = getCourseById(courseId);
+      if (!c) return;
+      teardownVideo();
+      videoCtx.courseId = courseId;
+      document.getElementById('video-modal-title').textContent = `فيديو: ${c.id}`;
+      const existing = state.videoProgress[courseId];
+      document.getElementById('video-url-input').value = existing ? existing.url : '';
+      document.getElementById('video-title-input').value = existing ? existing.title : '';
+      document.getElementById('video-player-area').classList.add('hidden');
+      document.getElementById('video-modal').classList.add('open');
+      if (existing && existing.url) {
+        loadEmbeddedVideo(false);
+      }
+    }
+
+    async function loadEmbeddedVideo(resetIfChanged) {
+      const url = document.getElementById('video-url-input').value.trim();
+      const parsed = parseVideoInput(url);
+      if (!parsed) {
+        showToast('أدخل رابط YouTube صحيحاً أو ملف MP4/WebM مباشراً');
+        return;
+      }
+      teardownVideo();
+      const prev = state.videoProgress[videoCtx.courseId];
+      const sameVid = prev && prev.videoId === parsed.videoId;
+      videoCtx.videoId = parsed.videoId;
+      videoCtx.kind = parsed.kind;
+      videoCtx.url = parsed.url;
+      videoCtx.title = document.getElementById('video-title-input').value.trim() || 'فيديو مضمّن';
+      videoCtx.watchedSet = new Set(sameVid && Array.isArray(prev.watchedBuckets) ? prev.watchedBuckets : []);
+      videoCtx.duration = sameVid ? (prev.duration || 0) : 0;
+      videoCtx.lastPos = sameVid ? (prev.lastPos || 0) : 0;
+      videoCtx.completed = sameVid ? Boolean(prev.completed) : false;
+
+      document.getElementById('video-player-area').classList.remove('hidden');
+      const stage = document.getElementById('video-stage');
+
+      if (parsed.kind === 'html5') {
+        const v = document.createElement('video');
+        v.src = parsed.url;
+        v.controls = true;
+        v.playsInline = true;
+        stage.appendChild(v);
+        videoCtx.htmlVideo = v;
+        v.addEventListener('loadedmetadata', () => {
+          videoCtx.duration = v.duration || 0;
+          if (videoCtx.lastPos > 0 && videoCtx.lastPos < videoCtx.duration - 2) {
+            v.currentTime = videoCtx.lastPos;
+          }
+          saveVideoSnapshot();
+        });
+        v.addEventListener('pause', saveVideoSnapshot);
+        v.addEventListener('ended', () => {
+          videoCtx.completed = true;
+          saveVideoSnapshot();
+          showToast('اكتمل الفيديو وتُسجِّل تلقائياً ✓');
+        });
+        videoCtx.pollId = setInterval(() => {
+          if (!v.paused && !v.ended) {
+            videoCtx.lastPos = v.currentTime;
+            videoCtx.duration = v.duration || videoCtx.duration;
+            videoCtx.watchedSet.add(Math.floor(v.currentTime));
+            if (videoCtx.watchedSet.size % 5 === 0) saveVideoSnapshot();
+          }
+        }, 1000);
+        saveVideoSnapshot();
+        return;
+      }
+
+      // YouTube IFrame Player API
+      stage.innerHTML = '<div id="yt-mount" style="width:100%;height:100%;"></div>';
+      const ok = await loadYouTubeApi();
+      if (!ok) {
+        stage.innerHTML = '<div style="color:#fff;padding:24px;text-align:center;font-size:13px;">تعذّر تحميل مشغّل YouTube (تأكد من الاتصال بالإنترنت أو صلاحية الشبكة).</div>';
+        return;
+      }
+      videoCtx.ytPlayer = new YT.Player('yt-mount', {
+        videoId: parsed.videoId,
+        playerVars: { playsinline: 1, rel: 0, start: Math.floor(videoCtx.lastPos) || 0 },
+        events: {
+          onReady: (ev) => {
+            videoCtx.duration = ev.target.getDuration() || videoCtx.duration;
+            saveVideoSnapshot();
+          },
+          onStateChange: (ev) => {
+            if (ev.data === YT.PlayerState.ENDED) {
+              videoCtx.completed = true;
+              saveVideoSnapshot();
+              showToast('اكتمل الفيديو وتُسجِّل تلقائياً ✓');
+            } else if (ev.data === YT.PlayerState.PAUSED) {
+              try { videoCtx.lastPos = ev.target.getCurrentTime(); } catch {}
+              saveVideoSnapshot();
+            }
+          }
+        }
+      });
+      videoCtx.pollId = setInterval(() => {
+        const p = videoCtx.ytPlayer;
+        if (p && typeof p.getPlayerState === 'function' && p.getPlayerState() === 1) {
+          const cur = p.getCurrentTime();
+          const dur = p.getDuration();
+          videoCtx.lastPos = cur;
+          if (dur > 0) videoCtx.duration = dur;
+          videoCtx.watchedSet.add(Math.floor(cur));
+          if (videoCtx.watchedSet.size % 5 === 0) saveVideoSnapshot();
+        }
+      }, 1000);
+    }
+
+    // --------------------------------------------------------------
+    // Semi-Automated External Tracking (visibilitychange return detect)
+    // --------------------------------------------------------------
+    function markExternalLaunch(courseId) {
+      const c = getCourseById(courseId);
+      if (!c) return;
+      try {
+        localStorage.setItem(STORAGE_KEY_PENDING_RETURN, JSON.stringify({
+          courseId: c.id,
+          title: c.title,
+          url: c.url,
+          openedAtMs: Date.now()
+        }));
+      } catch {}
+    }
+
+    function checkPendingReturn() {
+      let raw = null;
+      try { raw = localStorage.getItem(STORAGE_KEY_PENDING_RETURN); } catch {}
+      if (!raw) return;
+      let pending = null;
+      try { pending = JSON.parse(raw); } catch {}
+      if (!pending || !pending.courseId) return;
+      const elapsedSec = Math.floor((Date.now() - pending.openedAtMs) / 1000);
+      if (elapsedSec < 5) return; // ignore accidental instant tab flip
+      const elapsedMin = Math.max(1, Math.round((elapsedSec / 60) * 10) / 10);
+      document.getElementById('return-banner-title').textContent = `عدتَ من «${pending.title}»`;
+      document.getElementById('return-banner-sub').innerHTML =
+        `المدة التقريبية منذ فتح الرابط: ${bi(formatDurationSeconds(elapsedSec))} — اختر إجراءً بلمسة واحدة:`;
+      document.getElementById('return-banner').dataset.elapsedMin = String(elapsedMin);
+      document.getElementById('return-banner').dataset.courseId = pending.courseId;
+      document.getElementById('return-banner').classList.add('open');
+    }
+
+    // --------------------------------------------------------------
+    // Rendering Functions
+    // --------------------------------------------------------------
+    function applyThemeAndVisibility() {
+      document.documentElement.setAttribute('data-theme', state.settings.theme);
+      const mc = document.getElementById('meta-theme-color');
+      if (mc) mc.setAttribute('content', state.settings.theme === 'dark' ? '#0B1117' : '#0F766E');
+
+      const f = state.settings.features;
+      document.getElementById('module-timer').classList.toggle('hidden', !f.sessionTimer);
+      document.getElementById('module-analytics').classList.toggle('hidden', !f.analytics);
+      document.getElementById('module-platforms').classList.toggle('hidden', !f.platformCards);
+      document.getElementById('module-thursday').classList.toggle('hidden', !f.thursdayReview);
+      document.getElementById('module-schedule').classList.toggle('hidden', !f.weeklySchedule);
+      document.getElementById('module-retrieval').classList.toggle('hidden', !f.retrievalNotebook);
+      document.getElementById('module-sync').classList.toggle('hidden', !f.syncPanel);
+      document.getElementById('header-sync-pill').classList.toggle('hidden', !f.syncPanel);
+      document.getElementById('last-video-card').classList.toggle('hidden', !f.videoPlayer);
+
+      // Hide bottom nav tab cleanly only if ALL its modules are off
+      const scheduleTabOff = !f.weeklySchedule && !f.thursdayReview;
+      document.getElementById('nav-btn-schedule').classList.toggle('hidden', scheduleTabOff);
+      document.getElementById('nav-btn-review').classList.toggle('hidden', !f.retrievalNotebook);
+      if (state.ui.activeTab === 'schedule' && scheduleTabOff) switchTab('today');
+      if (state.ui.activeTab === 'review' && !f.retrievalNotebook) switchTab('today');
+    }
+
+    function renderHero() {
+      const t = getScopedTotals();
+      const mode = state.settings.timeFormat;
+      const scopeLabel = state.settings.countScope === 'all_items'
+        ? `مكتملة: ${bi(t.completedCount)} من ${bi(t.scopedCount)} بنداً على ${bi(t.platformCount)} منصات`
+        : `مكتملة: ${bi(t.completedCount)} من ${bi(t.scopedCount)} دورة ذاتية على ${bi(t.platformCount)} منصات`;
+
+      document.getElementById('hero-date-label').innerHTML = `اليوم · ${bi(formatFullDate(todayRiyadhIso()))}`;
+      document.getElementById('hero-progress-line').innerHTML = `<span class="rtl-phrase">${scopeLabel}</span>`;
+      document.getElementById('hero-scope-sub').innerHTML = state.settings.countScope === 'all_items'
+        ? `تشمل ${bi(23)} دورة ذاتية + برنامج أكاديمية طويق`
+        : `بالإضافة إلى ${bi(t.cohortCount)} برنامج بمواعيد ثابتة (أكاديمية طويق — تحت المراجعة)`;
+      document.getElementById('hero-ring-pct').textContent = `${t.avgPct}%`;
+      const circ = 2 * Math.PI * 28;
+      document.getElementById('hero-ring-arc').setAttribute('stroke-dashoffset', String(circ * (1 - t.avgPct / 100)));
+      document.getElementById('hero-total-time').innerHTML = bi(formatDurationSeconds(t.totalLoggedSec, mode));
+      document.getElementById('hero-streak').innerHTML = bi(computeStreakDays());
+      document.getElementById('hero-remaining-time').innerHTML = bi(formatDurationSeconds(t.remainingSec, mode));
+    }
+
+    function renderTodayActiveCard() {
+      const curWeekIdx = getCurrentPlannedWeekIndex();
+      const week = BASE_DATA.weeks.find(w => w.week === curWeekIdx) || BASE_DATA.weeks[0];
+      const firstItem = week.items[0];
+      const c = firstItem ? getCourseById(firstItem.courseId) : getCourses()[0];
+      const st = getCourseStats(c.id);
+      const p = getPlatformById(c.platformId);
+      const f = state.settings.features;
+      document.getElementById('today-active-card').innerHTML = `
+        <div class="section-title">
+          <span>الدورة الحالية — الأسبوع ${bi(week.week)}</span>
+          <span class="badge badge-teal">${bi(formatShortDate(week.start))} – ${bi(formatShortDate(week.end))}</span>
+        </div>
+        <div style="font-weight:700;font-size:15.5px;margin-bottom:4px;overflow-wrap:anywhere;">${esc(c.title)}</div>
+        <div class="course-meta">
+          <span class="badge">${esc(p.nameAr)}</span>
+          <span class="badge">${bi(c.id)}</span>
+          <span class="badge badge-indigo">تقديري: ${bi(formatMin(c.estimatedMinutes))}</span>
+          <span class="badge ${st.pct >= 100 ? 'badge-green' : 'badge-teal'}">${bi(st.pct + '%')}</span>
+        </div>
+        <div class="progress-track" style="margin-bottom:11px;"><div class="progress-fill ${st.pct >= 100 ? 'done' : ''}" style="width:${st.pct}%"></div></div>
+        <div class="btn-row">
+          ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary grow" data-ext-launch="${esc(c.id)}">افتح الدورة ↗</a>` : ''}
+          <button type="button" class="btn-soft grow" data-open-log="${esc(c.id)}">سجّل تقدّمي</button>
+          ${f.videoPlayer ? `<button type="button" class="btn-sm" data-open-video="${esc(c.id)}">فيديو مضمّن</button>` : ''}
+        </div>
+      `;
+    }
+
+    function renderLastVideoCard() {
+      const card = document.getElementById('last-video-card');
+      if (!state.settings.features.videoPlayer) { card.classList.add('hidden'); return; }
+      const entries = Object.values(state.videoProgress).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+      if (!entries.length) { card.classList.add('hidden'); return; }
+      const v = entries[0];
+      const pct = v.duration > 0 ? Math.min(100, Math.round(((v.watchedSec || 0) / v.duration) * 100)) : 0;
+      card.classList.remove('hidden');
+      card.innerHTML = `
+        <div class="section-title">
+          <span>آخر فيديو توقفت عنده</span>
+          <span class="badge ${v.completed ? 'badge-green' : 'badge-teal'}">${v.completed ? 'مكتمل ✓' : bi(pct + '%')}</span>
+        </div>
+        <div style="font-weight:600;font-size:14px;margin-bottom:4px;">${esc(v.title || 'فيديو مضمّن')} (${bi(v.courseId)})</div>
+        <div class="muted" style="margin-bottom:8px;">موضع التوقف: ${bi(formatDurationSeconds(v.lastPos))} · مشاهدة فعلية: ${bi(formatDurationSeconds(v.watchedSec))}</div>
+        <div class="progress-track" style="margin-bottom:10px;"><div class="progress-fill ${v.completed ? 'done' : ''}" style="width:${pct}%"></div></div>
+        <button type="button" class="btn-soft btn-block btn-sm" data-open-video="${esc(v.courseId)}">استكمال من موضع التوقف</button>
+      `;
+    }
+
+    function renderAnalytics() {
+      const body = document.getElementById('analytics-body');
+      const mode = state.settings.timeFormat;
+      const t = getScopedTotals();
+      const sessionsLogged = state.logs.length;
+      const plats = getPlatforms().filter(p => p.id !== 'tuwaiq' || state.settings.countScope === 'all_items');
+      const platRows = plats.map(p => {
+        const list = getCourses().filter(c => c.platformId === p.id);
+        const avg = list.length ? Math.round(list.reduce((s, c) => s + getCourseStats(c.id).pct, 0) / list.length) : 0;
+        const mins = list.reduce((s, c) => s + getCourseStats(c.id).totalSeconds, 0) / 60;
+        return `
+          <div class="plat-bar-row">
+            <div class="plat-bar-head">
+              <span><strong>${esc(p.nameAr)}</strong> (${bi(list.length)})</span>
+              <span>${bi(avg + '%')} · ${bi(formatMin(mins, mode))}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill ${avg >= 100 ? 'done' : ''}" style="width:${avg}%"></div></div>
+          </div>
+        `;
+      }).join('');
+
+      body.innerHTML = `
+        <div class="stat-grid">
+          <div class="stat-tile">
+            <div class="stat-tile-v">${bi(formatDurationSeconds(t.totalLoggedSec, mode))}</div>
+            <div class="stat-tile-l">مجموع الدقائق المسجّلة</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-v">${bi(sessionsLogged)}</div>
+            <div class="stat-tile-l">عدد الجلسات المسجّلة</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-v">${bi(computeStreakDays())} يوم</div>
+            <div class="stat-tile-l">أطول سلسلة حالية</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-v">${bi(t.completedCount)} من ${bi(t.scopedCount)}</div>
+            <div class="stat-tile-l">الدورات المكتملة</div>
+          </div>
+        </div>
+        ${platRows}
+      `;
+    }
+
+    function renderRecentLogs() {
+      const box = document.getElementById('recent-logs-body');
+      if (!state.logs.length) {
+        box.innerHTML = '<div class="empty-state">لا توجد سجلات بعد — ابدأ نظيفاً وسجّل أول جلسة!</div>';
+        return;
+      }
+      const latest = [...state.logs].sort((a, b) => (b.timestampRiyadh || '').localeCompare(a.timestampRiyadh || '')).slice(0, 6);
+      box.innerHTML = latest.map(l => {
+        const c = getCourseById(l.courseId);
+        const durText = formatDurationSeconds(l.durationSeconds, state.settings.timeFormat);
+        const syncBadge = l.syncState === 'synced'
+          ? '<span class="badge badge-green">متزامن</span>'
+          : (state.syncQueue.includes(l.eventId) ? '<span class="badge badge-amber">في الطابور</span>' : '<span class="badge">محلي</span>');
+        return `
+          <div style="border-bottom:1px solid var(--border);padding:9px 0;">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+              <strong style="font-size:13.5px;">${bi(l.courseId)} · ${esc(c ? c.title : '')}</strong>
+              ${syncBadge}
+            </div>
+            <div class="muted" style="margin-top:3px;">
+              ${bi(l.timestampRiyadh)} · ${bi(durText)} · إنجاز: ${bi(l.percentComplete + '%')} · ${esc(SESSION_TYPE_LABELS[l.sessionType] || '')}
+            </div>
+            ${l.lastLessonTitle ? `<div class="small" style="margin-top:2px;">آخر درس: ${esc(l.lastLessonTitle)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCourses() {
+      const t = getScopedTotals();
+      document.getElementById('courses-count-badge').innerHTML = `${bi(t.scopedCount)} بند · ${bi(t.platformCount)} منصات`;
+
+      // Filter chips
+      const chipsEl = document.getElementById('platform-filter-chips');
+      const allChip = `<button type="button" class="chip ${state.ui.platformFilter === 'all' ? 'active' : ''}" data-pfilter="all">الكل (${bi(getCourses().length)})</button>`;
+      chipsEl.innerHTML = allChip + getPlatforms().map(p => {
+        const cnt = getCourses().filter(c => c.platformId === p.id).length;
+        return `<button type="button" class="chip ${state.ui.platformFilter === p.id ? 'active' : ''}" data-pfilter="${esc(p.id)}">${esc(p.nameAr)} (${bi(cnt)})</button>`;
+      }).join('');
+
+      const q = (state.ui.search || '').trim().toLowerCase();
+      const filtered = getCourses().filter(c => {
+        if (state.ui.platformFilter !== 'all' && c.platformId !== state.ui.platformFilter) return false;
+        if (!q) return true;
+        return c.title.toLowerCase().includes(q) || c.id.toLowerCase().includes(q) || getPlatformById(c.platformId).nameAr.toLowerCase().includes(q);
+      });
+
+      const listEl = document.getElementById('courses-list');
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="empty-state">لا توجد دورات مطابقة للبحث الحالي.</div>';
+      } else {
+        const f = state.settings.features;
+        listEl.innerHTML = filtered.map(c => {
+          const p = getPlatformById(c.platformId);
+          const st = getCourseStats(c.id);
+          const v = state.videoProgress[c.id];
+          const durLabel = c.trackType === 'cohort_program'
+            ? 'مواعيد ثابتة (6–9 م)'
+            : `${bi(formatMin(c.estimatedMinutes))} · ${bi(c.plannedSessions)} جلسات`;
+          const dateLabel = c.plannedEnd
+            ? `${bi(formatShortDate(c.plannedStart))} – ${bi(formatShortDate(c.plannedEnd))}`
+            : `يبدأ ${bi(formatFullDate(c.plannedStart))}`;
+          return `
+            <article class="course-card">
+              <div class="course-head">
+                <h3 class="course-title">${esc(c.title)}</h3>
+                <span class="course-pct-pill ${st.pct >= 100 ? 'done' : ''}">${bi(st.pct + '%')}</span>
+              </div>
+              <div class="progress-track" style="margin-bottom:8px;">
+                <div class="progress-fill ${st.pct >= 100 ? 'done' : ''}" style="width:${st.pct}%"></div>
+              </div>
+              <div class="course-meta">
+                <span class="badge">${bi(c.id)}</span>
+                <span class="badge">${esc(p.nameAr)}</span>
+                <span class="badge">${c.language === 'en' ? 'إنجليزي' : 'عربي'}</span>
+                <span class="badge">${durLabel}</span>
+                <span class="badge">${dateLabel}</span>
+                <span class="badge ${st.status === 'مكتملة' ? 'badge-green' : (st.status === 'تحت المراجعة' ? 'badge-amber' : 'badge-teal')}">${esc(st.status)}</span>
+                ${v ? `<span class="badge badge-indigo">فيديو: ${v.completed ? 'مكتمل' : bi(formatDurationSeconds(v.lastPos))}</span>` : ''}
+              </div>
+              ${st.totalSeconds > 0 ? `<div class="muted" style="margin-bottom:7px;">المسجّل فعلياً: ${bi(formatDurationSeconds(st.totalSeconds))}${st.lastLesson ? ` · آخر درس: ${esc(st.lastLesson)}` : ''}</div>` : ''}
+              ${c.note ? `<div class="small muted" style="margin-bottom:8px;">${esc(c.note)}</div>` : ''}
+              <div class="btn-row">
+                ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary grow" data-ext-launch="${esc(c.id)}">افتح الدرس ↗</a>` : ''}
+                <button type="button" class="btn-sm btn-soft grow" data-open-log="${esc(c.id)}">تسجيل تقدم</button>
+                ${f.videoPlayer ? `<button type="button" class="btn-sm" data-open-video="${esc(c.id)}">فيديو</button>` : ''}
+                ${f.courseEditing ? `<button type="button" class="btn-sm" data-edit-course="${esc(c.id)}">تعديل</button>` : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Platform cards (no passwords)
+      const pBody = document.getElementById('platform-cards-body');
+      pBody.innerHTML = getPlatforms().map(p => {
+        const hint = state.platformHints[p.id] !== undefined ? state.platformHints[p.id] : p.defaultHint;
+        const isNafath = p.authMethod === 'nafath';
+        const modeTxt = isNafath ? 'الدخول عبر نفاذ' : (p.authMethod === 'username' ? 'اسم المستخدم (يُحفظ محلياً)' : 'البريد الإلكتروني (يُحفظ محلياً)');
+        return `
+          <div style="border:1px solid var(--border);border-radius:12px;padding:11px 12px;margin-bottom:8px;background:var(--surface-2);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <strong>${esc(p.nameAr)}</strong>
+              <a href="${esc(p.portalUrl)}" target="_blank" rel="noopener noreferrer" class="small" style="color:var(--primary);text-decoration:none;font-weight:600;">فتح المنصة ↗</a>
+            </div>
+            <div class="small muted" style="margin-bottom:6px;">${modeTxt}</div>
+            ${isNafath
+              ? '<div class="badge badge-green">تسجيل دخول عبر النفاذ الوطني الموحد (نفاذ)</div>'
+              : `<div style="display:flex;gap:6px;align-items:center;">
+                  <input type="text" class="ltr" style="min-height:38px;font-size:13px;" data-hint-input="${esc(p.id)}" value="${esc(hint)}" placeholder="أدخل اسم المستخدم أو البريد محلياً فقط" />
+                  <button type="button" class="btn-sm btn-soft" data-copy-hint="${esc(p.id)}" style="flex-shrink:0;">نسخ</button>
+                </div>`
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSchedule() {
+      const weeks = BASE_DATA.weeks;
+      const sel = document.getElementById('week-select');
+      sel.innerHTML = weeks.map(w =>
+        `<option value="${w.week}" ${w.week === state.ui.selectedWeek ? 'selected' : ''}>الأسبوع ${w.week} (${formatShortDate(w.start)} – ${formatShortDate(w.end)})</option>`
+      ).join('');
+
+      const offset = Number(state.settings.scheduleOffsetWeeks) || 0;
+      const badge = document.getElementById('schedule-offset-badge');
+      badge.textContent = offset === 0 ? 'حسب الخطة' : (offset > 0 ? `إزاحة تقديم +${offset}` : `إزاحة تعويض ${offset}`);
+      badge.className = 'badge ' + (offset === 0 ? '' : (offset > 0 ? 'badge-green' : 'badge-amber'));
+
+      const week = weeks.find(w => w.week === state.ui.selectedWeek) || weeks[0];
+      const detail = document.getElementById('week-detail-body');
+      const itemsHtml = week.items.map(it => {
+        const c = getCourseById(it.courseId);
+        const st = getCourseStats(it.courseId);
+        return `
+          <div class="week-item">
+            <div class="week-item-title">${esc(c ? c.title : it.courseId)} (${bi(it.courseId)})</div>
+            <div class="course-meta" style="margin:4px 0 6px;">
+              <span class="badge badge-indigo">${esc(it.sessionsLabel)}</span>
+              <span class="badge ${st.pct >= 100 ? 'badge-green' : 'badge-teal'}">${bi(st.pct + '%')}</span>
+              <span class="badge">الأحد–الأربعاء: ${bi('90 د/يوم')}</span>
+            </div>
+            <div class="btn-row">
+              ${c && c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary grow" data-ext-launch="${esc(c.id)}">افتح الدورة ↗</a>` : ''}
+              <button type="button" class="btn-sm btn-soft grow" data-open-log="${esc(it.courseId)}">تسجيل جلسة</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      detail.innerHTML = itemsHtml + (week.week === 39 ? '<div class="notice notice-green mt-8">نهاية الخطة المقدّرة في الأسبوع <bdi dir="ltr">39</bdi> (<bdi dir="ltr">14/9/2027</bdi>)!</div>' : '');
+
+      // Thursday Spaced-Review Engine
+      const revBox = document.getElementById('thursday-review-body');
+      if (!week.thursdayReview.length) {
+        revBox.innerHTML = '<div class="empty-state">لا توجد مراجعة الخميس محددة في الأسبوع الأخير.</div>';
+      } else {
+        revBox.innerHTML = week.thursdayReview.map(r => {
+          const c = getCourseById(r.courseId);
+          const key = `w${week.week}_${r.courseId}_${r.bucket}`;
+          const checked = Boolean(state.reviewChecks[key]);
+          const badgeClass = r.bucket === 'month_ago' ? 'badge-indigo' : (r.bucket === 'week_ago' ? 'badge-amber' : 'badge-teal');
+          return `
+            <div class="review-check-row ${checked ? 'checked' : ''}">
+              <div style="min-width:0;">
+                <div style="font-weight:700;font-size:13.5px;overflow-wrap:anywhere;">${esc(c ? c.title : r.courseId)} (${bi(r.courseId)})</div>
+                <div class="mt-8" style="margin-top:4px;"><span class="badge ${badgeClass}">${esc(BUCKET_LABELS[r.bucket] || r.bucket)}</span></div>
+              </div>
+              <button type="button" class="btn-sm ${checked ? 'btn-primary' : ''}" data-rev-toggle="${esc(key)}">${checked ? 'تمت ✓' : 'تأشير'}</button>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderRetrieval() {
+      const filters = [
+        { k: 'all', l: 'الكل' },
+        { k: 'revisit', l: 'تحتاج مراجعة' },
+        { k: 'this_week', l: 'هذا الأسبوع' },
+        { k: 'week_ago', l: 'بعد أسبوع' },
+        { k: 'month_ago', l: 'بعد شهر' },
+        { k: 'mastered', l: 'متقن' }
+      ];
+      document.getElementById('retrieval-filter-chips').innerHTML = filters.map(f =>
+        `<button type="button" class="chip ${state.ui.retrievalFilter === f.k ? 'active' : ''}" data-rfilter="${f.k}">${esc(f.l)}</button>`
+      ).join('');
+
+      const list = state.retrievalCards.filter(card => {
+        if (state.ui.retrievalFilter === 'all') return true;
+        if (state.ui.retrievalFilter === 'revisit') return Boolean(card.needsRevisit);
+        return card.bucket === state.ui.retrievalFilter;
+      });
+      const el = document.getElementById('retrieval-list');
+      if (!list.length) {
+        el.innerHTML = '<div class="empty-state">لا توجد أسئلة في هذا التصنيف بعد. أضف أول <bdi dir="ltr">3</bdi> أسئلة من درسك الحالي لتفعيل الاسترجاع النشط.</div>';
+        return;
+      }
+      el.innerHTML = list.map(card => {
+        const revealed = Boolean(state.ui.revealedCards[card.id]);
+        const c = getCourseById(card.courseId);
+        return `
+          <article class="q-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+              <span class="badge">${bi(card.courseId)} ${card.lessonRef ? '· ' + esc(card.lessonRef) : ''}</span>
+              <span class="badge ${card.needsRevisit ? 'badge-red' : 'badge-teal'}">${card.needsRevisit ? 'الخميس القادم' : esc(BUCKET_LABELS[card.bucket] || 'هذا الأسبوع')}</span>
+            </div>
+            <div style="font-weight:700;font-size:14.5px;margin-bottom:8px;overflow-wrap:anywhere;">${esc(card.question)}</div>
+            ${revealed
+              ? `<div class="q-answer-box">${esc(card.answer)}</div>
+                 <div class="btn-row mt-12">
+                   <button type="button" class="btn-sm btn-primary grow" data-q-grade="${esc(card.id)}" data-grade="pass">تذكّرتها ✓</button>
+                   <button type="button" class="btn-sm btn-danger grow" data-q-grade="${esc(card.id)}" data-grade="fail">أخطأت — راجعها الخميس</button>
+                   <button type="button" class="btn-sm" data-q-del="${esc(card.id)}">حذف</button>
+                 </div>`
+              : `<div class="btn-row">
+                   <button type="button" class="btn-sm btn-soft grow" data-q-reveal="${esc(card.id)}">إظهار الإجابة بعد التذكّر</button>
+                   <button type="button" class="btn-sm" data-q-del="${esc(card.id)}">حذف</button>
+                 </div>`
+            }
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderSettings() {
+      document.getElementById('pref-dark-mode').checked = state.settings.theme === 'dark';
+      document.getElementById('pref-time-format').value = state.settings.timeFormat;
+      document.getElementById('pref-count-scope').value = state.settings.countScope;
+      document.getElementById('pref-video-threshold').value = state.settings.videoThresholdPct;
+      document.getElementById('pref-video-threshold-val').textContent = `${state.settings.videoThresholdPct}%`;
+      document.getElementById('pref-timer-sound').checked = Boolean(state.settings.timerSound);
+      document.getElementById('sync-url').value = state.settings.syncUrl || '';
+      document.getElementById('sync-token').value = state.settings.syncToken || '';
+
+      document.getElementById('feature-toggles-body').innerHTML = FEATURE_DEFS.map(d => `
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <div class="toggle-title">${esc(d.title)}</div>
+            <div class="toggle-desc">${esc(d.desc)}</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" data-ftoggle="${d.key}" ${state.settings.features[d.key] ? 'checked' : ''} />
+            <span class="slider"></span>
+          </label>
+        </div>
+      `).join('');
+
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const isHttps = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      const swStatus = ('serviceWorker' in navigator && isHttps) ? 'مدعوم ومهيأ للتسجيل على HTTPS' : 'يتطلب استضافة HTTPS مستقلة (خارج المعاينة/file://)';
+      document.getElementById('pwa-status-body').innerHTML = `
+        <div style="line-height:1.9;">
+          • وضع التثبيت: <strong>${isStandalone ? 'مثبّت على الشاشة الرئيسية' : 'متصفح عادي'}</strong><br/>
+          • التخزين المحلي: <strong>${dbAvailable ? 'IndexedDB نشط' : 'localStorage احتياطي'}</strong><br/>
+          • خدمة العمل بدون اتصال (${bi('Service Worker')}): <strong>${swStatus}</strong><br/>
+          • البروتوكول الحالي: ${bi(location.protocol)}
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      applyThemeAndVisibility();
+      renderHero();
+      renderTodayActiveCard();
+      renderLastVideoCard();
+      renderAnalytics();
+      renderRecentLogs();
+      renderCourses();
+      renderSchedule();
+      renderRetrieval();
+      renderSettings();
+      renderTimer();
+      updateSyncPill();
+    }
+
+    function switchTab(tab) {
+      state.ui.activeTab = tab;
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${tab}`));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function populateCourseSelects() {
+      const opts = getCourses().map(c => `<option value="${esc(c.id)}">${esc(c.id)} — ${esc(c.title)}</option>`).join('');
+      document.getElementById('log-course').innerHTML = opts;
+      document.getElementById('q-course').innerHTML = opts;
+    }
+
+    function openLogModal(courseId, presetMinutes, presetType, presetSource, presetPct) {
+      populateCourseSelects();
+      const cid = courseId || getCourses()[0].id;
+      const st = getCourseStats(cid);
+      document.getElementById('log-course').value = cid;
+      document.getElementById('log-minutes').value = presetMinutes != null ? presetMinutes : 90;
+      document.getElementById('log-type').value = presetType || 'new_content';
+      document.getElementById('log-pct').value = presetPct != null ? presetPct : st.pct;
+      document.getElementById('log-status').value = (presetPct != null ? presetPct : st.pct) >= 100 ? 'مكتملة' : 'جارية';
+      document.getElementById('log-lesson').value = '';
+      document.getElementById('log-lesson-url').value = '';
+      document.getElementById('log-note').value = '';
+      document.getElementById('log-source').value = presetSource || 'manual';
+      document.getElementById('log-minutes-preview').innerHTML = bi(formatMin(document.getElementById('log-minutes').value));
+      document.getElementById('log-modal').classList.add('open');
+    }
+
+    async function addLogEntry(entry) {
+      const full = Object.assign({
+        eventId: genId('evt'),
+        timestampRiyadh: nowRiyadhString(),
+        syncState: state.settings.syncUrl ? 'pending' : 'local_only'
+      }, entry);
+      state.logs.push(full);
+      if (state.settings.syncUrl && state.settings.syncToken) {
+        state.syncQueue.push(full.eventId);
+      }
+      await persistData();
+      renderAll();
+      if (state.settings.syncUrl && state.settings.syncToken && navigator.onLine) {
+        flushSyncQueue(true);
+      }
+    }
+
+    // --------------------------------------------------------------
+    // Export / Import JSON & CSV (UTF-8 BOM for Excel Arabic)
+    // --------------------------------------------------------------
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportJSON() {
+      const backup = {
+        app: 'motaalem-learning-tracker',
+        schemaVersion: 1,
+        exportedAt: nowRiyadhString(),
+        settings: Object.assign({}, state.settings, { syncToken: '' }), // لا نصدّر الرمز السري
+        logs: state.logs,
+        courseOverrides: state.courseOverrides,
+        platformHints: state.platformHints,
+        videoProgress: state.videoProgress,
+        retrievalCards: state.retrievalCards,
+        reviewChecks: state.reviewChecks
+      };
+      downloadBlob(JSON.stringify(backup, null, 2), `learning-backup-${todayRiyadhIso()}.json`, 'application/json;charset=utf-8');
+      showToast('تم تصدير النسخة الاحتياطية JSON (بلا رموز سرية)');
+    }
+
+    function exportCSV() {
+      const headers = ['eventId','التاريخ والوقت (الرياض)','الرمز','المنصة','الدورة','نوع الجلسة','النسبة %','آخر درس','رابط آخر درس','الحالة','دقائق الجلسة','مصدر التتبع','ملاحظة'];
+      const escCsv = (v) => {
+        let s = String(v == null ? '' : v);
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return `"${s.replace(/"/g, '""')}"`;
+      };
+      const rows = [headers.map(escCsv).join(',')];
+      state.logs.forEach(l => {
+        const c = getCourseById(l.courseId);
+        const p = c ? getPlatformById(c.platformId) : { nameAr: '' };
+        const min = Math.round(((Number(l.durationSeconds) || 0) / 60) * 100) / 100;
+        rows.push([
+          l.eventId, l.timestampRiyadh, l.courseId, p.nameAr, c ? c.title : '',
+          SESSION_TYPE_LABELS[l.sessionType] || l.sessionType, l.percentComplete,
+          l.lastLessonTitle || '', l.lastLessonUrl || '', l.status, min, l.trackingSource || 'manual', l.note || ''
+        ].map(escCsv).join(','));
+      });
+      downloadBlob('\uFEFF' + rows.join('\r\n'), `learning-log-${todayRiyadhIso()}.csv`, 'text/csv;charset=utf-8');
+      showToast('تم تصدير السجل بصيغة CSV متوافقة مع Excel');
+    }
+
+    function runSecurityAudit() {
+      const out = document.getElementById('storage-audit-output');
+      const forbidden = /password|passwd|كلمة\s*المرور|كلمة\s*السر/i;
+      let hit = false;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('mlt_') && forbidden.test(k)) hit = true;
+          const v = k ? (localStorage.getItem(k) || '') : '';
+          if (k && k.startsWith('mlt_') && /"password"\s*:/i.test(v)) hit = true;
+        }
+      } catch {}
+      out.innerHTML = hit
+        ? '<div class="notice notice-red">تحذير: تم رصد مفتاح مشبوه في التخزين المحلي.</div>'
+        : `<div class="notice notice-green">فحص التخزين المحلي سليم: صفر حقول كلمات مرور في مخطط الأداة أو بيانات <bdi dir="ltr">localStorage</bdi> (${bi(state.logs.length)} سجل مخزّن).</div>`;
+    }
+
+    // --------------------------------------------------------------
+    // Event Wiring
+    // --------------------------------------------------------------
+    document.addEventListener('click', async (e) => {
+      const navBtn = e.target.closest('.nav-btn');
+      if (navBtn && navBtn.dataset.tab) { switchTab(navBtn.dataset.tab); return; }
+
+      const closeBtn = e.target.closest('[data-close]');
+      if (closeBtn) { document.getElementById(closeBtn.dataset.close).classList.remove('open'); return; }
+
+      const phaseBtn = e.target.closest('.phase-btn');
+      if (phaseBtn) { setTimerPhase(phaseBtn.dataset.phase); return; }
+
+      const pFilter = e.target.closest('[data-pfilter]');
+      if (pFilter) { state.ui.platformFilter = pFilter.dataset.pfilter; renderCourses(); return; }
+
+      const rFilter = e.target.closest('[data-rfilter]');
+      if (rFilter) { state.ui.retrievalFilter = rFilter.dataset.rfilter; renderRetrieval(); return; }
+
+      const extLink = e.target.closest('[data-ext-launch]');
+      if (extLink) { markExternalLaunch(extLink.dataset.extLaunch); return; }
+
+      const openLog = e.target.closest('[data-open-log]');
+      if (openLog) { openLogModal(openLog.dataset.openLog); return; }
+
+      const openVid = e.target.closest('[data-open-video]');
+      if (openVid) { openVideoModal(openVid.dataset.openVideo); return; }
+
+      const editC = e.target.closest('[data-edit-course]');
+      if (editC) {
+        const c = getCourseById(editC.dataset.editCourse);
+        if (!c) return;
+        document.getElementById('ec-id').value = c.id;
+        document.getElementById('ec-title').value = c.title;
+        document.getElementById('ec-order').value = c.orderIndex;
+        document.getElementById('ec-status').value = c.enrollmentStatus;
+        document.getElementById('ec-url').value = c.url || '';
+        document.getElementById('edit-course-modal').classList.add('open');
+        return;
+      }
+
+      const copyBtn = e.target.closest('[data-copy-hint]');
+      if (copyBtn) {
+        const pid = copyBtn.dataset.copyHint;
+        const inp = document.querySelector(`[data-hint-input="${pid}"]`);
+        const val = inp ? inp.value.trim() : '';
+        if (!val) { showToast('أدخل اسم المستخدم أو البريد أولاً'); return; }
+        state.platformHints[pid] = val;
+        await persistData();
+        try { await navigator.clipboard.writeText(val); showToast('تم النسخ إلى الحافظة ✓'); }
+        catch { showToast('تم الحفظ — انسخه يدوياً'); }
+        return;
+      }
+
+      const revBtn = e.target.closest('[data-rev-toggle]');
+      if (revBtn) {
+        const k = revBtn.dataset.revToggle;
+        if (state.reviewChecks[k]) delete state.reviewChecks[k];
+        else state.reviewChecks[k] = true;
+        await persistData();
+        renderSchedule();
+        return;
+      }
+
+      const revealBtn = e.target.closest('[data-q-reveal]');
+      if (revealBtn) { state.ui.revealedCards[revealBtn.dataset.qReveal] = true; renderRetrieval(); return; }
+
+      const qGrade = e.target.closest('[data-q-grade]');
+      if (qGrade) {
+        const card = state.retrievalCards.find(x => x.id === qGrade.dataset.qGrade);
+        if (!card) return;
+        if (qGrade.dataset.grade === 'pass') {
+          const order = ['this_week', 'week_ago', 'month_ago', 'mastered'];
+          const idx = order.indexOf(card.bucket);
+          card.bucket = order[Math.min(order.length - 1, idx + 1)];
+          card.needsRevisit = false;
+        } else {
+          card.needsRevisit = true;
+          card.bucket = 'this_week';
+        }
+        card.lastReviewedAt = nowRiyadhString();
+        delete state.ui.revealedCards[card.id];
+        await persistData();
+        renderRetrieval();
+        showToast(qGrade.dataset.grade === 'pass' ? 'ممتاز — رُقّي السؤال للمرحلة التالية' : 'حُدّد السؤال لمراجعة الخميس القادم');
+        return;
+      }
+
+      const qDel = e.target.closest('[data-q-del]');
+      if (qDel) {
+        state.retrievalCards = state.retrievalCards.filter(x => x.id !== qDel.dataset.qDel);
+        await persistData();
+        renderRetrieval();
+        return;
+      }
+
+      const retPctBtn = e.target.closest('[data-ret-pct]');
+      if (retPctBtn) {
+        const banner = document.getElementById('return-banner');
+        const cid = banner.dataset.courseId;
+        const elapsedMin = Number(banner.dataset.elapsedMin) || 5;
+        const curPct = getCourseStats(cid).pct;
+        try { localStorage.removeItem(STORAGE_KEY_PENDING_RETURN); } catch {}
+        banner.classList.remove('open');
+        if (retPctBtn.dataset.retPct === 'custom') {
+          openLogModal(cid, elapsedMin, 'new_content', 'return_confirm', curPct);
+        } else {
+          const add = Number(retPctBtn.dataset.retPct.replace('+', '')) || 5;
+          const nextPct = Math.min(100, curPct + add);
+          await addLogEntry({
+            courseId: cid,
+            sessionType: 'new_content',
+            durationSeconds: elapsedMin * 60,
+            percentComplete: nextPct,
+            status: nextPct >= 100 ? 'مكتملة' : 'جارية',
+            lastLessonTitle: '',
+            lastLessonUrl: '',
+            trackingSource: 'return_confirm',
+            note: 'تأكيد سريع بعد العودة من المنصة'
+          });
+          showToast(`تم تسجيل ${formatMin(elapsedMin)} (${nextPct}%)`);
+        }
+      }
+    });
+
+    document.addEventListener('change', async (e) => {
+      if (e.target.dataset && e.target.dataset.ftoggle) {
+        state.settings.features[e.target.dataset.ftoggle] = e.target.checked;
+        persistSettings();
+        applyThemeAndVisibility();
+        return;
+      }
+      if (e.target.dataset && e.target.dataset.hintInput) {
+        state.platformHints[e.target.dataset.hintInput] = e.target.value.trim();
+        await persistData();
+        return;
+      }
+      if (e.target.id === 'pref-dark-mode') {
+        state.settings.theme = e.target.checked ? 'dark' : 'light';
+        persistSettings(); applyThemeAndVisibility(); return;
+      }
+      if (e.target.id === 'pref-time-format') {
+        state.settings.timeFormat = e.target.value;
+        persistSettings(); renderAll(); return;
+      }
+      if (e.target.id === 'pref-count-scope') {
+        state.settings.countScope = e.target.value;
+        persistSettings(); renderAll(); return;
+      }
+      if (e.target.id === 'pref-timer-sound') {
+        state.settings.timerSound = e.target.checked;
+        persistSettings(); return;
+      }
+      if (e.target.id === 'week-select') {
+        state.ui.selectedWeek = Number(e.target.value) || 1;
+        renderSchedule(); return;
+      }
+      if (e.target.id === 'import-json-file') {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          if (!parsed || !Array.isArray(parsed.logs)) throw new Error('بنية ملف غير صالحة');
+          state.logs = parsed.logs;
+          if (parsed.courseOverrides) state.courseOverrides = parsed.courseOverrides;
+          if (parsed.platformHints) state.platformHints = parsed.platformHints;
+          if (parsed.videoProgress) state.videoProgress = parsed.videoProgress;
+          if (Array.isArray(parsed.retrievalCards)) state.retrievalCards = parsed.retrievalCards;
+          if (parsed.reviewChecks) state.reviewChecks = parsed.reviewChecks;
+          await persistData();
+          renderAll();
+          showToast(`تم استيراد ${state.logs.length} سجل بنجاح`);
+        } catch (err) {
+          showToast('فشل الاستيراد: ملف JSON غير صالح');
+        }
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('pref-video-threshold').addEventListener('input', (e) => {
+      state.settings.videoThresholdPct = Number(e.target.value) || 90;
+      document.getElementById('pref-video-threshold-val').textContent = `${state.settings.videoThresholdPct}%`;
+      persistSettings();
+    });
+
+    document.getElementById('course-search').addEventListener('input', (e) => {
+      state.ui.search = e.target.value;
+      renderCourses();
+    });
+
+    document.getElementById('log-minutes').addEventListener('input', (e) => {
+      document.getElementById('log-minutes-preview').innerHTML = bi(formatMin(e.target.value));
+    });
+
+    document.getElementById('timer-start-btn').addEventListener('click', toggleTimer);
+    document.getElementById('timer-reset-btn').addEventListener('click', () => setTimerPhase(timer.phase));
+    document.getElementById('timer-log-btn').addEventListener('click', () => {
+      const elapsedMin = Math.max(1, Math.round((timer.elapsedTotal / 60) * 10) / 10);
+      openLogModal(null, elapsedMin, timer.phase, 'manual');
+    });
+
+    document.getElementById('quick-log-btn').addEventListener('click', () => openLogModal());
+    document.getElementById('header-sync-pill').addEventListener('click', () => switchTab('settings'));
+    document.getElementById('return-dismiss-btn').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY_PENDING_RETURN); } catch {}
+      document.getElementById('return-banner').classList.remove('open');
+    });
+
+    document.getElementById('week-prev-btn').addEventListener('click', () => {
+      state.ui.selectedWeek = Math.max(1, state.ui.selectedWeek - 1); renderSchedule();
+    });
+    document.getElementById('week-curr-btn').addEventListener('click', () => {
+      state.ui.selectedWeek = getCurrentPlannedWeekIndex(); renderSchedule();
+    });
+    document.getElementById('week-next-btn').addEventListener('click', () => {
+      state.ui.selectedWeek = Math.min(39, state.ui.selectedWeek + 1); renderSchedule();
+    });
+    document.getElementById('shift-ahead-btn').addEventListener('click', () => {
+      state.settings.scheduleOffsetWeeks = (state.settings.scheduleOffsetWeeks || 0) + 1;
+      state.ui.selectedWeek = getCurrentPlannedWeekIndex();
+      persistSettings(); renderSchedule(); renderTodayActiveCard();
+    });
+    document.getElementById('shift-catchup-btn').addEventListener('click', () => {
+      state.settings.scheduleOffsetWeeks = (state.settings.scheduleOffsetWeeks || 0) - 1;
+      state.ui.selectedWeek = getCurrentPlannedWeekIndex();
+      persistSettings(); renderSchedule(); renderTodayActiveCard();
+    });
+    document.getElementById('shift-reset-btn').addEventListener('click', () => {
+      state.settings.scheduleOffsetWeeks = 0;
+      state.ui.selectedWeek = getCurrentPlannedWeekIndex();
+      persistSettings(); renderSchedule(); renderTodayActiveCard();
+    });
+
+    document.getElementById('add-q-btn').addEventListener('click', () => {
+      populateCourseSelects();
+      document.getElementById('q-form').reset();
+      document.getElementById('q-modal').classList.add('open');
+    });
+
+    document.getElementById('video-load-btn').addEventListener('click', () => loadEmbeddedVideo(true));
+    document.getElementById('video-close-btn').addEventListener('click', () => {
+      teardownVideo();
+      document.getElementById('video-modal').classList.remove('open');
+    });
+    document.getElementById('video-log-progress-btn').addEventListener('click', () => {
+      const mins = Math.max(0.5, Math.round((videoCtx.watchedSet.size / 60) * 10) / 10);
+      const vPct = videoCtx.duration > 0 ? Math.min(100, Math.round((videoCtx.watchedSet.size / videoCtx.duration) * 100)) : getCourseStats(videoCtx.courseId).pct;
+      document.getElementById('video-modal').classList.remove('open');
+      openLogModal(videoCtx.courseId, mins, 'new_content', 'auto_embed', vPct);
+    });
+
+    document.getElementById('log-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const minutes = Number(document.getElementById('log-minutes').value) || 0;
+      const pct = Math.max(0, Math.min(100, Number(document.getElementById('log-pct').value) || 0));
+      await addLogEntry({
+        courseId: document.getElementById('log-course').value,
+        sessionType: document.getElementById('log-type').value,
+        durationSeconds: Math.round(minutes * 60),
+        percentComplete: pct,
+        status: pct >= 100 ? 'مكتملة' : document.getElementById('log-status').value,
+        lastLessonTitle: document.getElementById('log-lesson').value.trim(),
+        lastLessonUrl: document.getElementById('log-lesson-url').value.trim(),
+        note: document.getElementById('log-note').value.trim(),
+        trackingSource: document.getElementById('log-source').value || 'manual'
+      });
+      document.getElementById('log-modal').classList.remove('open');
+      showToast(`حُفظ السجل (${formatMin(minutes)}) ✓`);
+    });
+
+    document.getElementById('q-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      state.retrievalCards.unshift({
+        id: genId('q'),
+        courseId: document.getElementById('q-course').value,
+        lessonRef: document.getElementById('q-lesson').value.trim(),
+        question: document.getElementById('q-text').value.trim(),
+        answer: document.getElementById('q-answer').value.trim(),
+        bucket: 'this_week',
+        needsRevisit: false,
+        createdAt: nowRiyadhString(),
+        lastReviewedAt: ''
+      });
+      await persistData();
+      document.getElementById('q-modal').classList.remove('open');
+      renderRetrieval();
+      showToast('أُضيف السؤال إلى دفتر الاسترجاع ✓');
+    });
+
+    document.getElementById('edit-course-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('ec-id').value;
+      state.courseOverrides[id] = {
+        title: document.getElementById('ec-title').value.trim(),
+        orderIndex: Number(document.getElementById('ec-order').value) || 1,
+        enrollmentStatus: document.getElementById('ec-status').value,
+        url: document.getElementById('ec-url').value.trim()
+      };
+      await persistData();
+      document.getElementById('edit-course-modal').classList.remove('open');
+      renderAll();
+      showToast('تم تحديث الدورة');
+    });
+
+    document.getElementById('ec-reset-btn').addEventListener('click', async () => {
+      const id = document.getElementById('ec-id').value;
+      delete state.courseOverrides[id];
+      await persistData();
+      document.getElementById('edit-course-modal').classList.remove('open');
+      renderAll();
+      showToast('استُعيدت البيانات الأصلية للدورة');
+    });
+
+    document.getElementById('sync-save-test-btn').addEventListener('click', testSyncConnection);
+    document.getElementById('sync-flush-btn').addEventListener('click', () => flushSyncQueue(false));
+    document.getElementById('export-json-btn').addEventListener('click', exportJSON);
+    document.getElementById('export-csv-btn').addEventListener('click', exportCSV);
+    document.getElementById('import-json-btn').addEventListener('click', () => document.getElementById('import-json-file').click());
+    document.getElementById('check-storage-btn').addEventListener('click', runSecurityAudit);
+    document.getElementById('reset-demo-btn').addEventListener('click', async () => {
+      if (!confirm('هل تريد مسح السجلات المحلية من هذا المتصفح فقط؟ لن تتأثر أي ملفات أو مصنفات خارجية.')) return;
+      state.logs = [];
+      state.syncQueue = [];
+      state.videoProgress = {};
+      state.retrievalCards = [];
+      state.reviewChecks = {};
+      state.courseOverrides = {};
+      await persistData();
+      renderAll();
+      showToast('مُسحت البيانات المحلية فقط');
+    });
+
+    // iOS Safari reliable lifecycle hooks
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        saveVideoSnapshot();
+      } else {
+        checkPendingReturn();
+      }
+    });
+    window.addEventListener('pagehide', saveVideoSnapshot);
+    window.addEventListener('online', () => { updateSyncPill(); flushSyncQueue(true); });
+    window.addEventListener('offline', updateSyncPill);
+
+    // Register Service Worker only on HTTPS/localhost
+    async function initServiceWorker() {
+      const isHttps = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if ('serviceWorker' in navigator && isHttps) {
+        try { await navigator.serviceWorker.register('./sw.js'); } catch {}
+      }
+    }
+
+    async function requestPersistHint() {
+      try {
+        if (navigator.storage && navigator.storage.persist) {
+          await navigator.storage.persist();
+        }
+      } catch {}
+    }
+
+    // Boot
+    (async function boot() {
+      await loadPersistedState();
+      state.ui.selectedWeek = getCurrentPlannedWeekIndex();
+      renderAll();
+      checkPendingReturn();
+      initServiceWorker();
+      requestPersistHint();
+    })();
+  </script>
+</body>
+</html>
